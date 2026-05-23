@@ -19,6 +19,8 @@ Feel free to reach out if you share similar research interests or have innovativ
 
 <div style="max-height:9.5em; overflow-y:auto; border:1px solid #e1e4e8; border-radius:6px; padding:0.5em 1em;" markdown="1">
 
+* 2026.5, I received Excellence in Graduate Research Award from the Computer Science Department of Stevens. 
+* 2026.4, I passed my PhD Defense. Officially Dr. Han!
 * 2025.10, Joined Amazon Web Services as Applied Scientist Intern.
 * 2025.5, Paper on agentic causal discovery for healthcare accepted by EMNLP 2025 Findings.
 * 2025.5, Joined Meta FAIR lab as a summer ML intern.
