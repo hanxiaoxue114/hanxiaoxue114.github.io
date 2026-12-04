@@ -21,7 +21,7 @@ repository               : "hanxiaoxue114/hanxiaoxue114.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "sandy1.jpg"
+  avatar           : "sandy-grad.jpg"
   name             : "Sandy X. Han 韩晓雪"
   pronouns         : # example: "she/her"  
   bio              : "Ph.D. Candidate in CS | Foundation Models, LLM Post-Training & Agents, Reliable AI, Graph Learning"

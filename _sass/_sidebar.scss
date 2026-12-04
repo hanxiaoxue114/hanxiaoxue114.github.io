@@ -92,10 +92,33 @@
   img {
     max-width: 175px;
     border-radius: 50%;
+  }
+}
 
-    @include breakpoint($large) {
-      padding: 5px;
-      border: 1px solid $border-color;
+/* oval portrait inside a line-art frame (large screens) */
+@include breakpoint($large) {
+  div.author__avatar {
+    position: relative;
+    width: 200px;
+    height: 252px;
+
+    img {
+      position: absolute;
+      left: 22px;
+      top: 22px;
+      width: 156px;
+      height: 208px;
+      max-width: none;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("/images/avatar-frame.svg") no-repeat center / contain;
+      pointer-events: none;
     }
   }
 }
