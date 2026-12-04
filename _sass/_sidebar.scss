@@ -116,7 +116,7 @@
     &::after {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: -16px;
       background: url("/images/avatar-frame.svg") no-repeat center / contain;
       pointer-events: none;
     }
