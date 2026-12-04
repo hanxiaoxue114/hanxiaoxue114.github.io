@@ -172,3 +172,43 @@ $home-line:   #e6e6e6;
   list-style: none; margin: 0; padding: 0;
   li { margin: 0 0 .85em; font-size: .88rem; line-height: 1.5; }
 }
+
+/* ---- publication cards with venue badge ---- */
+.paper--card {
+  display: flex;
+  gap: 1.1em;
+  align-items: flex-start;
+  border-left: 0;
+  padding: 1em 1.1em;
+  border: 1px solid $home-line;
+  border-radius: 14px;
+  background: #fff;
+  .paper__body { flex: 1; min-width: 0; }
+}
+.venue-badge {
+  flex: 0 0 64px;
+  height: 64px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: $monospace;
+  border: 1.5px solid #9fbb95;
+  background: #f1f7ee;
+  color: #3d5a36;
+  &__name { font-size: .7rem; font-weight: 700; letter-spacing: .02em; }
+  &__year { font-size: .66rem; opacity: .75; margin-top: .15em; }
+  &--journal  { border-color: #c9a97c; background: #faf4ea; color: #7a5a2e; }
+  &--preprint { border-color: #bdbdbd; background: #f6f6f6; color: #555; border-style: dashed; }
+}
+.pub-section {
+  margin: 1.6em 0 .8em;
+  font-size: 1.05rem;
+  font-family: $monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: $home-accent;
+  border-bottom: 1px dashed $home-line;
+  padding-bottom: .4em;
+}

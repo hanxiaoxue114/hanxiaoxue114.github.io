@@ -1,0 +1,13 @@
+{% assign p = include.pub %}
+<article class="paper paper--card">
+  <div class="venue-badge venue-badge--{{ p.kind }}" aria-hidden="true">
+    <span class="venue-badge__name">{{ p.badge }}</span>
+    <span class="venue-badge__year">{{ p.year }}</span>
+  </div>
+  <div class="paper__body">
+    <p class="paper__venue">{{ p.venue }}</p>
+    <h3 class="paper__title">{{ p.title }}</h3>
+    <p class="paper__authors">{{ p.authors }}</p>
+    <p class="paper__links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>
+  </div>
+</article>

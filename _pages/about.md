@@ -61,30 +61,7 @@ redirect_from:
   <p class="eyebrow">Selected work</p>
   <h2 class="block__title">Research in focus</h2>
   <div class="papers">
-    <article class="paper">
-      <p class="paper__venue">EMNLP 2025 · Findings</p>
-      <h3 class="paper__title">No Black Boxes: Interpretable and Interactable Predictive Healthcare with Knowledge-Enhanced Agentic Causal Discovery</h3>
-      <p class="paper__authors"><strong>Xiaoxue Han</strong>, Pengfei Hu, Jun-En Ding, Chang Lu, Feng Liu, Yue Ning</p>
-      <p class="paper__links"><a href="https://aclanthology.org/2025.findings-emnlp.1271/">ACL Anthology</a><a href="https://arxiv.org/abs/2505.16288">arXiv</a></p>
-    </article>
-    <article class="paper">
-      <p class="paper__venue">AISTATS 2025</p>
-      <h3 class="paper__title">DeCaf: A Causal Decoupling Framework for OOD Generalization on Node Classification</h3>
-      <p class="paper__authors"><strong>Xiaoxue Han</strong>, Huzefa Rangwala, Yue Ning</p>
-      <p class="paper__links"><a href="https://openreview.net/forum?id=2EhGTwqwX2">OpenReview</a><a href="/files/DeCaf_AISTATS2025.pdf">Paper</a></p>
-    </article>
-    <article class="paper">
-      <p class="paper__venue">NeurIPS 2024</p>
-      <h3 class="paper__title">A Topology-aware Graph Coarsening Framework for Continual Graph Learning</h3>
-      <p class="paper__authors"><strong>Xiaoxue Han</strong>, Zhuo Feng, Yue Ning</p>
-      <p class="paper__links"><a href="https://nips.cc/virtual/2024/poster/94876">NeurIPS</a><a href="/files/TACO_paper.pdf">Paper</a><a href="https://github.com/hanxiaoxue114/TACO">Code</a></p>
-    </article>
-    <article class="paper">
-      <p class="paper__venue">ICDM 2022</p>
-      <h3 class="paper__title">Text-enhanced Multi-Granularity Temporal Graph Learning for Event Prediction</h3>
-      <p class="paper__authors"><strong>Xiaoxue Han</strong>, Yue Ning</p>
-      <p class="paper__links"><a href="https://ieeexplore.ieee.org/document/10027692">IEEE</a><a href="/files/MTG_paper.pdf">Paper</a></p>
-    </article>
+    {% for group in site.data.pubs %}{% for pub in group.items %}{% if pub.title contains "No Black Boxes" or pub.title contains "DeCaf" or pub.title contains "Topology-aware" or pub.title contains "Text-enhanced" %}{% include pub-card.html pub=pub %}{% endif %}{% endfor %}{% endfor %}
   </div>
   <p class="more"><a href="/publications/">View all publications →</a></p>
 </section>
