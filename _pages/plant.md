@@ -35,7 +35,7 @@ hide_footer: true   # nothing but the field down there
   function ready(fn) { if (window.Garden) fn(); else setTimeout(function () { ready(fn); }, 30); }
   ready(function () {
     var grid = document.getElementById('plant-grid'), note = document.getElementById('plant-status'), toast = document.getElementById('plant-toast'), hideT;
-    // the page scrolls to the thing that grew, so the message also floats at the bottom of the screen for a bit
+    /* the page scrolls to the thing that grew, so the message also floats at the bottom of the screen for a bit */
     function say(msg) {
       note.textContent = msg; toast.textContent = msg; toast.classList.add('plant-toast--show');
       clearTimeout(hideT); hideT = setTimeout(function () { toast.classList.remove('plant-toast--show'); }, 3800);
@@ -61,7 +61,7 @@ hide_footer: true   # nothing but the field down there
       });
       grid.appendChild(b);
     });
-    // the field on this page reaches down to the lowest thing anyone has planted (other pages may be shorter)
+    /* the field on this page reaches down to the lowest thing anyone has planted (other pages may be shorter) */
     function stretchField() {
       var field = document.querySelector('.garden-field'), low = 0;
       Garden.plots().forEach(function (p) { if (p.y > low) low = p.y; });
