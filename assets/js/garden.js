@@ -187,9 +187,9 @@
                   '<path d="M17,47 v3 M22,48 v2 M26,48 v2 M31,47 v3" stroke-width="2"/>') },
     // fertilizer: not planted on its own; each lands on a random thing already in the field.
     // feed = how many growth steps it gives (negative shrinks); colour tells them apart
-    poop:       { name: 'Poop',        feed: 1,  svg: svg('#8a6a4a', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#c9a98a"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/>') },
-    goldpoop:   { name: 'Golden Poop', feed: 3,  svg: svg('#d9ac3c', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#f3cf62"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/><g class="a-twinkle"><path d="M40,16 l1,2.5 l2.5,1 l-2.5,1 l-1,2.5 l-1,-2.5 l-2.5,-1 l2.5,-1 Z" fill="#fbefcb"/></g>') },
-    greenpoop:  { name: 'Toxic Poop',  feed: -1, svg: svg('#5f8f5a', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#a9c98a"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/><g class="a-float"><path d="M14,22 q-2,-3 0,-6 M36,20 q-2,-3 0,-6" stroke="#8fb886" stroke-width="1.3"/></g>') }
+    poop:       { name: 'Fertilizer',        feed: 1,  svg: svg('#8a6a4a', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#c9a98a"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/>') },
+    goldpoop:   { name: 'Golden Fertilizer', feed: 3,  svg: svg('#d9ac3c', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#f3cf62"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/><g class="a-twinkle"><path d="M40,16 l1,2.5 l2.5,1 l-2.5,1 l-1,2.5 l-1,-2.5 l-2.5,-1 l2.5,-1 Z" fill="#fbefcb"/></g>') },
+    greenpoop:  { name: 'Toxic Fertilizer',  feed: -1, svg: svg('#5f8f5a', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#a9c98a"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/><g class="a-float"><path d="M14,22 q-2,-3 0,-6 M36,20 q-2,-3 0,-6" stroke="#8fb886" stroke-width="1.3"/></g>') }
   };
 
   // ---- where things may sit: on the background's furrow lines ----
@@ -250,7 +250,8 @@
   }
   // page height measured with the layer collapsed, so plots never stretch the page themselves
   function pageHeight() { var l = ensureLayer(); l.style.height = '0px'; var h = Math.max(document.documentElement.scrollHeight, window.innerHeight); l.style.height = h + 'px'; return h; }
-  function fitLayer() { pageHeight(); }
+  function fitLayer() { pageHeight(); var l = ensureLayer(); l.scrollTop = 0; l.scrollLeft = 0; }
+  function showSpot(y) { window.scrollTo({ top: Math.max(0, y - window.innerHeight / 2), behavior: 'smooth' }); }
   var PILE = { poop: ['#8a6a4a', '#c9a98a'], goldpoop: ['#d9ac3c', '#f3cf62'], greenpoop: ['#5f8f5a', '#a9c98a'] };
   function pile(kind) { var c = PILE[kind] || PILE.poop; return '<svg class="plot__poop" viewBox="0 0 48 52" aria-hidden="true"><path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="' + c[1] + '" stroke="' + c[0] + '" stroke-width="2.4" stroke-linejoin="round"/></svg>'; }
   function isFeed(p) { return !!(ITEMS[p.item] && ITEMS[p.item].feed); }
@@ -290,7 +291,7 @@
     var p = { item: item, x: s.x, y: s.y, t: Date.now() };
     if (ITEMS[item].variants) p.v = Math.floor(Math.random() * ITEMS[item].variants.length);
     var node = el(p, true); ensureLayer().appendChild(node);
-    node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showSpot(place(p).y);
     p.saved = persist(p).then(function () { return true; }, function () { return false; });
     return p;
   }
@@ -305,14 +306,15 @@
     render();
     var at = place(target), node = null;
     Array.prototype.forEach.call(ensureLayer().children, function (n) { if (!node && n.classList.contains('plot--fed') && n.style.left === at.x + 'px' && n.style.top === at.y + 'px') node = n; });
-    if (node) { node.classList.add('plot--fresh'); node.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (node) node.classList.add('plot--fresh');
+    showSpot(at.y);
     p.target = ITEMS[target.item].name; p.level = (feeds()[spotKey(target)] || { level: 0 }).level;
     return p;
   }
   function clear() { if (B) return; cache = []; saveLocal([]); render(); }
   function refresh() { return B ? fetchShared().then(render, function () { cache = []; render(); }) : Promise.resolve(render()); }
 
-  window.Garden = { items: ITEMS, plant: plant, fertilize: fertilize, clear: clear, refresh: refresh, shared: !!B, count: function () { return load().length; }, render: render };
+  window.Garden = { items: ITEMS, plant: plant, fertilize: fertilize, clear: clear, refresh: refresh, shared: !!B, count: function () { return load().length; }, plots: function () { return load().slice(); }, render: render };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { refresh(); }); else refresh();
   window.addEventListener('load', fitLayer);
   window.addEventListener('resize', function () { fitLayer(); render(); });

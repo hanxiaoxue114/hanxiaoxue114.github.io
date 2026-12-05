@@ -43,9 +43,9 @@ author_profile: false
           if (!f) { note.textContent = 'nothing down there to fertilize yet. plant something first?'; return; }
           var who = f.target.toLowerCase();
           note.textContent = it.feed < 0 ? 'ew. a ' + who + ' got the toxic stuff and shrank' + (f.level < -1 ? ' some more' : '')
-                           : it.feed > 1 ? 'oooh. a ' + who + ' got the golden poop and shot up'
+                           : it.feed > 1 ? 'oooh. a ' + who + ' got the golden fertilizer and shot up'
                            : 'plop. a ' + who + ' got fertilized and grew' + (f.level > 1 ? ' again' : '');
-          f.saved.then(function (ok) { if (!ok) note.textContent = 'hmm, the poop did not stick. try again?'; });
+          f.saved.then(function (ok) { if (!ok) note.textContent = 'hmm, the fertilizer did not stick. try again?'; });
           return;
         }
         var p = Garden.plant(key);
@@ -54,7 +54,15 @@ author_profile: false
       });
       grid.appendChild(b);
     });
-    Garden.refresh();
+    // the field on this page reaches down to the lowest thing anyone has planted (other pages may be shorter)
+    function stretchField() {
+      var field = document.querySelector('.garden-field'), low = 0;
+      Garden.plots().forEach(function (p) { if (p.y > low) low = p.y; });
+      var top = field.getBoundingClientRect().top + window.scrollY;
+      field.style.minHeight = Math.max(window.innerHeight * 1.5, low + 160 - top) + 'px';
+      Garden.render();
+    }
+    Garden.refresh().then(stretchField);
   });
 })();
 </script>
