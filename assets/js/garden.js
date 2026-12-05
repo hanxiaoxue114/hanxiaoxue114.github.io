@@ -109,7 +109,6 @@
     // numbers, symbols and other things that have no business growing in a field
     six:        { name: '666', live: true, svg: svg('#c0673f', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#c0673f" stroke="none">666</text>' + '</g>') },
     pi:         { name: 'π',        live: true, svg: svg('#2f7f8a', '<g class="a-head">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="36" font-weight="700" fill="#2f7f8a" stroke="none">π</text>' + '</g>') },
-    sigma:      { name: 'Σ',      live: true, svg: svg('#b8862b', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="34" font-weight="700" fill="#b8862b" stroke="none">Σ</text>' + '</g>') },
     huh:        { name: '?',       live: true, svg: svg('#b7566b', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="38" font-weight="700" fill="#b7566b" stroke="none">?</text>' + '</g>') },
     infinity:   { name: '∞',      live: true, svg: svg('#7d5ba6',
                   '<g class="a-float"><path d="M24,36 C20,28 10,28 10,36 C10,44 20,44 24,36 C28,28 38,28 38,36 C38,44 28,44 24,36" stroke-width="2.6"/>' +
