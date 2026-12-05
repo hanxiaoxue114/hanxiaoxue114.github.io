@@ -449,8 +449,8 @@ a.kw:hover { border-bottom-color: currentColor; }
   max-width: 760px; margin: .5em auto 0;
   summary { list-style: none; cursor: inherit; display: inline-block; &::-webkit-details-marker { display: none; } }
   &__art { display: block; overflow: visible; }
-  &__label { font-family: "Nunito", sans-serif; font-size: 19px; font-weight: 600; fill: #333; transition: fill .15s; }
-  &__shovel { fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform-origin: 322px 80px; }
+  &__label { font-family: "Nunito", sans-serif; font-size: 13px; font-weight: 400; fill: $home-muted; transition: fill .15s; }
+  &__shovel { fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform-origin: 215px 82px; }
   summary:hover &__label { fill: $home-accent; }
   summary:hover &__shovel { transform: rotate(-8deg); }
   &[open] &__shovel { transform: rotate(-14deg) translateY(-3px); }

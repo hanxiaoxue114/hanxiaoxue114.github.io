@@ -13,24 +13,24 @@
 
   var ITEMS = {
     // the plants that used to be drawn into the background, same strokes and colours
-    grass:      { name: 'Tufty', svg: raw('<path stroke="#bcd3b4" d="M24.0,50.0 Q23.0,42.3 17.3,39.1 M24.0,50.0 Q23.9,42.7 23.1,37.9 M24.0,50.0 Q24.6,41.1 28.3,35.8"/>') },
-    sprout:     { name: 'Sprouty', svg: raw('<path stroke="#8fb886" fill="#e3efdf" d="M24.0,50.0 Q22.0,40.0 22.2,30.0 M22.2,30.0 Q18.2,20.2 10.5,24.1 Q15.2,31.0 22.2,30.0 M22.2,30.0 Q26.2,21.9 32.0,25.1 Q29.2,31.0 22.2,30.0"/>') },
-    fern:       { name: 'Fernie', svg: raw('<path stroke="#5f8f5a" d="M24.0,50.0 Q24.7,43.2 26.7,36.5 Q30.0,29.8 34.7,23.0 M25.0,41.9 Q19.3,37.9 13.6,40.8 M25.0,41.9 Q30.6,37.9 36.3,40.8 M26.5,37.0 Q21.7,33.7 17.0,36.1 M26.5,37.0 Q31.2,33.7 35.9,36.1 M28.7,32.2 Q24.9,29.5 21.1,31.4 M28.7,32.2 Q32.4,29.5 36.2,31.4 M31.6,27.3 Q28.7,25.3 25.9,26.8 M31.6,27.3 Q34.4,25.3 37.2,26.8"/>') },
-    clover:     { name: 'Lucky', svg: raw('<path stroke="#8fb886" fill="#d4e6cf" d="M24.0,50.0 Q25.0,43.0 24.0,37.4 M24.0,33.2 Q18.5,25.5 23.1,24.4 Q27.8,24.5 24.0,33.2 M24.0,33.2 Q33.5,33.5 31.5,37.8 Q28.6,41.5 24.0,33.2 M24.0,33.2 Q20.7,42.1 17.3,38.9 Q14.6,34.9 24.0,33.2"/>') },
-    wheat:      { name: 'Wheatie', svg: raw('<path stroke="#aeb27a" d="M24.0,50.0 Q24.3,35.1 25.1,23.0 M24.6,35.1 l-2.2,-1.6 M24.6,35.1 l2.2,-1.6 M24.7,32.2 l-2.2,-1.6 M24.7,32.2 l2.2,-1.6 M24.8,29.2 l-2.2,-1.6 M24.8,29.2 l2.2,-1.6 M24.9,26.2 l-2.2,-1.6 M24.9,26.2 l2.2,-1.6 M25.0,23.3 l-2.2,-1.6 M25.0,23.3 l2.2,-1.6"/>') },
-    flower:     { name: 'Blossom', variants: [raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#e9a6b8" fill="#f9e1e7" d="M26.0,26.4 Q31.0,31.6 31.4,26.9 Z M24.5,27.9 Q22.2,34.8 26.6,33.0 Z M22.3,27.1 Q15.1,27.2 18.2,30.8 Z M22.2,25.2 Q18.1,19.2 16.9,23.7 Z M24.7,24.1 Q30.5,19.8 25.9,18.7 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#f1c45e" fill="#fbefcb" d="M25.9,25.6 Q32.8,28.0 31.1,23.6 Z M24.9,27.8 Q24.0,35.0 27.9,32.4 Z M22.3,27.1 Q15.1,27.3 18.3,30.8 Z M22.2,25.1 Q18.4,19.0 16.9,23.5 Z M24.5,24.1 Q30.0,19.3 25.3,18.6 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#b8c4ea" fill="#e9edf8" d="M26.0,26.0 Q32.0,30.1 31.5,25.4 Z M24.6,27.9 Q22.5,34.9 26.8,33.0 Z M22.3,27.1 Q15.1,27.3 18.3,30.8 Z M22.5,24.7 Q20.5,17.7 17.9,21.6 Z M24.2,24.0 Q28.8,18.4 24.1,18.5 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#f0a37a" fill="#fbe3d6" d="M26.0,26.1 Q32.0,30.2 31.5,25.5 Z M24.9,27.8 Q24.2,35.0 28.0,32.3 Z M22.6,27.5 Q15.6,29.3 19.5,32.0 Z M22.5,24.7 Q20.6,17.7 18.0,21.6 Z M24.7,24.1 Q30.4,19.7 25.8,18.7 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>')] },
-    potato:     { name: 'Tater',     svg: svg('#b89a7a', '<path d="M12,44 C8,36 12,28 22,27 C32,26 40,32 38,42 C36,50 16,52 12,44 Z" fill="#f1e4d0"/><path d="M18,35 l1.5,1.5 M28,32 l1.5,1.5 M30,42 l1.5,1.5 M20,44 l1.5,1.5" stroke-width="2"/>') },
-    carrot:     { name: 'Carroty',     svg: svg('#d98a5a', '<path d="M24,24 Q18,22 12,14 M24,24 Q24,16 24,10 M24,24 Q30,20 35,13" stroke="' + LEAF + '"/><path d="M15,26 Q24,22 33,26 L25,50 Z" fill="#fbe3d6"/><path d="M18,32 h10 M20,39 h7 M22,45 h3" stroke-width="1.2"/>') },
-    tomato:     { name: 'Tomatito',     svg: svg('#d9766a', '<path d="M24,20 v6" stroke="' + LEAF + '"/><path d="M24,24 l-7,-4 M24,24 l7,-4 M24,24 l-3,-7 M24,24 l3,-7" stroke="' + LEAF + '"/><ellipse cx="24" cy="38" rx="13" ry="12" fill="#f9d6cf"/>') },
-    pumpkin:    { name: 'Pumpkie',    svg: svg('#d9904a', '<path d="M24,24 q-1,-6 4,-9" stroke="#b89a7a" stroke-width="2.4"/><path d="M10,40 C10,28 16,24 24,24 C32,24 38,28 38,40 C38,47 32,50 24,50 C16,50 10,47 10,40 Z" fill="#fbe3c0"/><path d="M18,25 Q14,38 18,49 M30,25 Q34,38 30,49" stroke-width="1.2"/>') },
-    corn:       { name: 'Corny',       svg: svg('#d9ac3c', '<path d="M17,32 Q12,42 15,50 M31,32 Q36,42 33,50" stroke="' + LEAF + '"/><path d="M18,48 C14,30 18,16 24,10 C30,16 34,30 30,48 Z" fill="#fbefcb"/><path d="M24,14 V46 M20,22 Q24,24 28,22 M19,30 Q24,32 29,30 M19,38 Q24,40 29,38" stroke-width="1.1"/>' + leaves('M18,48 Q10,40 12,26 Q16,36 18,48 Z M30,48 Q38,40 36,26 Q32,36 30,48 Z')) },
-    radish:     { name: 'Radishy',     svg: svg('#d48aa0', '<path d="M24,26 Q18,18 10,18 M24,26 Q24,16 22,10 M24,26 Q30,18 38,18" stroke="' + LEAF + '"/><path d="M13,36 C13,28 18,26 24,26 C30,26 35,28 35,36 C35,43 29,46 24,51 C19,46 13,43 13,36 Z" fill="#f9e1e7"/>') },
-    strawberry: { name: 'Berry', svg: svg('#d9766a', '<path d="M24,22 l-8,-5 M24,22 l8,-5 M24,22 l-2,-9 M24,22 l2,-9 M24,22 l-8,2 M24,22 l8,2" stroke="' + LEAF + '"/><path d="M12,32 C12,24 18,22 24,22 C30,22 36,24 36,32 C36,41 28,48 24,50 C20,48 12,41 12,32 Z" fill="#f9d6cf"/><path d="M19,32 l.1,.1 M29,32 l.1,.1 M24,39 l.1,.1 M18,41 l.1,.1 M30,41 l.1,.1" stroke-width="2.4"/>') },
-    eggplant:   { name: 'Eggie',   svg: svg('#8a6bb0', '<path d="M30,14 q6,-2 8,2" stroke="' + LEAF + '" stroke-width="2.2"/><path d="M26,16 l-6,4 M26,16 l8,4 M26,16 l1,6" stroke="' + LEAF + '"/><path d="M28,20 C36,24 34,36 28,44 C22,51 10,49 10,40 C10,32 18,30 20,26 C22,22 24,18 28,20 Z" fill="#e9e0f5"/>') },
-    watermelon: { name: 'Melony', svg: svg(LEAF, '<path d="M8,32 q6,-10 14,-6 M12,24 q-4,-6 2,-10"/><ellipse cx="26" cy="40" rx="16" ry="11" fill="' + MID_F + '"/><path d="M14,33 Q20,42 14,47 M22,30 Q28,40 22,50 M30,30 Q36,40 30,50 M38,33 Q42,40 38,47" stroke-width="2.2"/>') },
-    sunflower:  { name: 'Sunny',  svg: svg('#d9ac3c', '<path d="M24,30 V50" stroke="' + LEAF + '" stroke-width="2"/>' + leaves('M24,43 q-8,-2 -10,-8 q8,0 10,8 Z M24,47 q8,-2 10,-8 q-8,0 -10,8 Z') + '<g fill="#fbefcb"><ellipse cx="24" cy="9" rx="3" ry="6"/><ellipse cx="24" cy="31" rx="3" ry="6"/><ellipse cx="13" cy="20" rx="6" ry="3"/><ellipse cx="35" cy="20" rx="6" ry="3"/><ellipse cx="16.2" cy="12.2" rx="3" ry="6" transform="rotate(-45 16.2 12.2)"/><ellipse cx="31.8" cy="27.8" rx="3" ry="6" transform="rotate(-45 31.8 27.8)"/><ellipse cx="31.8" cy="12.2" rx="3" ry="6" transform="rotate(45 31.8 12.2)"/><ellipse cx="16.2" cy="27.8" rx="3" ry="6" transform="rotate(45 16.2 27.8)"/></g><circle cx="24" cy="20" r="6.5" fill="#e8d4b0" stroke="#b89a7a"/>') },
-    cactus:     { name: 'Spiky',     svg: svg(LEAF, '<path d="M18,50 V24 a6,6 0 0 1 12,0 V50 Z" fill="' + MID_F + '"/><path d="M18,36 H12 V24 a3,3 0 0 1 6,0 V32 M30,32 H36 V20 a3,3 0 0 0 -6,0 V28" fill="' + MID_F + '"/><path d="M24,26 V46 M14,28 V33 M34,24 V29" stroke-width="1.2" stroke-dasharray="1 3"/><path d="M22,16 q2,-6 4,0 q-2,-3 -4,0" stroke="#e9a6b8" fill="#f9e1e7"/>') },
-    mushroom:   { name: 'Shroomie',  svg: svg('#c98a7a', '<path d="M19,50 Q18,38 20,32 H28 Q30,38 29,50 Z" stroke="#b89a7a" fill="#f6f0e4"/><path d="M8,32 Q24,8 40,32 Q24,36 8,32 Z" fill="#f3dcd2"/><circle cx="18" cy="24" r="2.2" fill="#fff" stroke="none"/><circle cx="27" cy="18" r="2.6" fill="#fff" stroke="none"/><circle cx="33" cy="27" r="1.8" fill="#fff" stroke="none"/>') },
+    grass:      { name: 'Grass', svg: raw('<path stroke="#bcd3b4" d="M24.0,50.0 Q23.0,42.3 17.3,39.1 M24.0,50.0 Q23.9,42.7 23.1,37.9 M24.0,50.0 Q24.6,41.1 28.3,35.8"/>') },
+    sprout:     { name: 'Sprout', svg: raw('<path stroke="#8fb886" fill="#e3efdf" d="M24.0,50.0 Q22.0,40.0 22.2,30.0 M22.2,30.0 Q18.2,20.2 10.5,24.1 Q15.2,31.0 22.2,30.0 M22.2,30.0 Q26.2,21.9 32.0,25.1 Q29.2,31.0 22.2,30.0"/>') },
+    fern:       { name: 'Fern', svg: raw('<path stroke="#5f8f5a" d="M24.0,50.0 Q24.7,43.2 26.7,36.5 Q30.0,29.8 34.7,23.0 M25.0,41.9 Q19.3,37.9 13.6,40.8 M25.0,41.9 Q30.6,37.9 36.3,40.8 M26.5,37.0 Q21.7,33.7 17.0,36.1 M26.5,37.0 Q31.2,33.7 35.9,36.1 M28.7,32.2 Q24.9,29.5 21.1,31.4 M28.7,32.2 Q32.4,29.5 36.2,31.4 M31.6,27.3 Q28.7,25.3 25.9,26.8 M31.6,27.3 Q34.4,25.3 37.2,26.8"/>') },
+    clover:     { name: 'Clover', svg: raw('<path stroke="#8fb886" fill="#d4e6cf" d="M24.0,50.0 Q25.0,43.0 24.0,37.4 M24.0,33.2 Q18.5,25.5 23.1,24.4 Q27.8,24.5 24.0,33.2 M24.0,33.2 Q33.5,33.5 31.5,37.8 Q28.6,41.5 24.0,33.2 M24.0,33.2 Q20.7,42.1 17.3,38.9 Q14.6,34.9 24.0,33.2"/>') },
+    wheat:      { name: 'Wheat', svg: raw('<path stroke="#aeb27a" d="M24.0,50.0 Q24.3,35.1 25.1,23.0 M24.6,35.1 l-2.2,-1.6 M24.6,35.1 l2.2,-1.6 M24.7,32.2 l-2.2,-1.6 M24.7,32.2 l2.2,-1.6 M24.8,29.2 l-2.2,-1.6 M24.8,29.2 l2.2,-1.6 M24.9,26.2 l-2.2,-1.6 M24.9,26.2 l2.2,-1.6 M25.0,23.3 l-2.2,-1.6 M25.0,23.3 l2.2,-1.6"/>') },
+    flower:     { name: 'Flower', variants: [raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#e9a6b8" fill="#f9e1e7" d="M26.0,26.4 Q31.0,31.6 31.4,26.9 Z M24.5,27.9 Q22.2,34.8 26.6,33.0 Z M22.3,27.1 Q15.1,27.2 18.2,30.8 Z M22.2,25.2 Q18.1,19.2 16.9,23.7 Z M24.7,24.1 Q30.5,19.8 25.9,18.7 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#f1c45e" fill="#fbefcb" d="M25.9,25.6 Q32.8,28.0 31.1,23.6 Z M24.9,27.8 Q24.0,35.0 27.9,32.4 Z M22.3,27.1 Q15.1,27.3 18.3,30.8 Z M22.2,25.1 Q18.4,19.0 16.9,23.5 Z M24.5,24.1 Q30.0,19.3 25.3,18.6 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#b8c4ea" fill="#e9edf8" d="M26.0,26.0 Q32.0,30.1 31.5,25.4 Z M24.6,27.9 Q22.5,34.9 26.8,33.0 Z M22.3,27.1 Q15.1,27.3 18.3,30.8 Z M22.5,24.7 Q20.5,17.7 17.9,21.6 Z M24.2,24.0 Q28.8,18.4 24.1,18.5 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#f0a37a" fill="#fbe3d6" d="M26.0,26.1 Q32.0,30.2 31.5,25.5 Z M24.9,27.8 Q24.2,35.0 28.0,32.3 Z M22.6,27.5 Q15.6,29.3 19.5,32.0 Z M22.5,24.7 Q20.6,17.7 18.0,21.6 Z M24.7,24.1 Q30.4,19.7 25.8,18.7 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>')] },
+    potato:     { name: 'Potato',     svg: svg('#b89a7a', '<path d="M12,44 C8,36 12,28 22,27 C32,26 40,32 38,42 C36,50 16,52 12,44 Z" fill="#f1e4d0"/><path d="M18,35 l1.5,1.5 M28,32 l1.5,1.5 M30,42 l1.5,1.5 M20,44 l1.5,1.5" stroke-width="2"/>') },
+    carrot:     { name: 'Carrot',     svg: svg('#d98a5a', '<path d="M24,24 Q18,22 12,14 M24,24 Q24,16 24,10 M24,24 Q30,20 35,13" stroke="' + LEAF + '"/><path d="M15,26 Q24,22 33,26 L25,50 Z" fill="#fbe3d6"/><path d="M18,32 h10 M20,39 h7 M22,45 h3" stroke-width="1.2"/>') },
+    tomato:     { name: 'Tomato',     svg: svg('#d9766a', '<path d="M24,20 v6" stroke="' + LEAF + '"/><path d="M24,24 l-7,-4 M24,24 l7,-4 M24,24 l-3,-7 M24,24 l3,-7" stroke="' + LEAF + '"/><ellipse cx="24" cy="38" rx="13" ry="12" fill="#f9d6cf"/>') },
+    pumpkin:    { name: 'Pumpkin',    svg: svg('#d9904a', '<path d="M24,24 q-1,-6 4,-9" stroke="#b89a7a" stroke-width="2.4"/><path d="M10,40 C10,28 16,24 24,24 C32,24 38,28 38,40 C38,47 32,50 24,50 C16,50 10,47 10,40 Z" fill="#fbe3c0"/><path d="M18,25 Q14,38 18,49 M30,25 Q34,38 30,49" stroke-width="1.2"/>') },
+    corn:       { name: 'Corn',       svg: svg('#d9ac3c', '<path d="M17,32 Q12,42 15,50 M31,32 Q36,42 33,50" stroke="' + LEAF + '"/><path d="M18,48 C14,30 18,16 24,10 C30,16 34,30 30,48 Z" fill="#fbefcb"/><path d="M24,14 V46 M20,22 Q24,24 28,22 M19,30 Q24,32 29,30 M19,38 Q24,40 29,38" stroke-width="1.1"/>' + leaves('M18,48 Q10,40 12,26 Q16,36 18,48 Z M30,48 Q38,40 36,26 Q32,36 30,48 Z')) },
+    radish:     { name: 'Radish',     svg: svg('#d48aa0', '<path d="M24,26 Q18,18 10,18 M24,26 Q24,16 22,10 M24,26 Q30,18 38,18" stroke="' + LEAF + '"/><path d="M13,36 C13,28 18,26 24,26 C30,26 35,28 35,36 C35,43 29,46 24,51 C19,46 13,43 13,36 Z" fill="#f9e1e7"/>') },
+    strawberry: { name: 'Strawberry', svg: svg('#d9766a', '<path d="M24,22 l-8,-5 M24,22 l8,-5 M24,22 l-2,-9 M24,22 l2,-9 M24,22 l-8,2 M24,22 l8,2" stroke="' + LEAF + '"/><path d="M12,32 C12,24 18,22 24,22 C30,22 36,24 36,32 C36,41 28,48 24,50 C20,48 12,41 12,32 Z" fill="#f9d6cf"/><path d="M19,32 l.1,.1 M29,32 l.1,.1 M24,39 l.1,.1 M18,41 l.1,.1 M30,41 l.1,.1" stroke-width="2.4"/>') },
+    eggplant:   { name: 'Eggplant',   svg: svg('#8a6bb0', '<path d="M30,14 q6,-2 8,2" stroke="' + LEAF + '" stroke-width="2.2"/><path d="M26,16 l-6,4 M26,16 l8,4 M26,16 l1,6" stroke="' + LEAF + '"/><path d="M28,20 C36,24 34,36 28,44 C22,51 10,49 10,40 C10,32 18,30 20,26 C22,22 24,18 28,20 Z" fill="#e9e0f5"/>') },
+    watermelon: { name: 'Watermelon', svg: svg(LEAF, '<path d="M8,32 q6,-10 14,-6 M12,24 q-4,-6 2,-10"/><ellipse cx="26" cy="40" rx="16" ry="11" fill="' + MID_F + '"/><path d="M14,33 Q20,42 14,47 M22,30 Q28,40 22,50 M30,30 Q36,40 30,50 M38,33 Q42,40 38,47" stroke-width="2.2"/>') },
+    sunflower:  { name: 'Sunflower',  svg: svg('#d9ac3c', '<path d="M24,30 V50" stroke="' + LEAF + '" stroke-width="2"/>' + leaves('M24,43 q-8,-2 -10,-8 q8,0 10,8 Z M24,47 q8,-2 10,-8 q-8,0 -10,8 Z') + '<g fill="#fbefcb"><ellipse cx="24" cy="9" rx="3" ry="6"/><ellipse cx="24" cy="31" rx="3" ry="6"/><ellipse cx="13" cy="20" rx="6" ry="3"/><ellipse cx="35" cy="20" rx="6" ry="3"/><ellipse cx="16.2" cy="12.2" rx="3" ry="6" transform="rotate(-45 16.2 12.2)"/><ellipse cx="31.8" cy="27.8" rx="3" ry="6" transform="rotate(-45 31.8 27.8)"/><ellipse cx="31.8" cy="12.2" rx="3" ry="6" transform="rotate(45 31.8 12.2)"/><ellipse cx="16.2" cy="27.8" rx="3" ry="6" transform="rotate(45 16.2 27.8)"/></g><circle cx="24" cy="20" r="6.5" fill="#e8d4b0" stroke="#b89a7a"/>') },
+    cactus:     { name: 'Cactus',     svg: svg(LEAF, '<path d="M18,50 V24 a6,6 0 0 1 12,0 V50 Z" fill="' + MID_F + '"/><path d="M18,36 H12 V24 a3,3 0 0 1 6,0 V32 M30,32 H36 V20 a3,3 0 0 0 -6,0 V28" fill="' + MID_F + '"/><path d="M24,26 V46 M14,28 V33 M34,24 V29" stroke-width="1.2" stroke-dasharray="1 3"/><path d="M22,16 q2,-6 4,0 q-2,-3 -4,0" stroke="#e9a6b8" fill="#f9e1e7"/>') },
+    mushroom:   { name: 'Mushroom',  svg: svg('#c98a7a', '<path d="M19,50 Q18,38 20,32 H28 Q30,38 29,50 Z" stroke="#b89a7a" fill="#f6f0e4"/><path d="M8,32 Q24,8 40,32 Q24,36 8,32 Z" fill="#f3dcd2"/><circle cx="18" cy="24" r="2.2" fill="#fff" stroke="none"/><circle cx="27" cy="18" r="2.6" fill="#fff" stroke="none"/><circle cx="33" cy="27" r="1.8" fill="#fff" stroke="none"/>') },
     // the animals and the robot fidget in place (tail, ears, eyes, antenna light...)
     cat:        { name: 'Kitty', live: true, svg: svg('#9a9087',
                   '<g class="a-tail"><path d="M34,42 Q46,38 43,27" stroke-width="2.2"/></g>' +
@@ -71,13 +71,13 @@
                   '<g class="a-tail"><path d="M12,42 q-8,-2 -8,-8" stroke-width="2.6"/></g>' +
                   '<path d="M12,44 q0,-10 10,-12 q4,-1 6,-6 q2,-6 8,-6 q7,0 7,6 q0,4 -5,5 l-2,13 Z" fill="#d4e6cf"/><path d="M15,50 V44 M23,50 V44 M31,50 V44" stroke-width="2.4"/>' +
                   '<path d="M26,22 l2,-4 l2,4 M30,20 l2,-4 l2,4" fill="#9fcf8c"/><g class="a-eyes"><circle cx="36" cy="24" r="1.3" fill="#222" stroke="none"/></g><path d="M40,28 q-2,1 -4,1" stroke-width="1.1"/>') },
-    penguin:    { name: 'Pengu', live: true, svg: svg('#6b6b6b',
+    penguin:    { name: 'Penguin', live: true, svg: svg('#6b6b6b',
                   '<path d="M14,40 C14,22 18,14 24,14 C30,14 34,22 34,40 C34,47 30,50 24,50 C18,50 14,47 14,40 Z" fill="#6b6b6b"/>' +
                   '<path d="M18,40 C18,28 20,22 24,22 C28,22 30,28 30,40 C30,46 28,48 24,48 C20,48 18,46 18,40 Z" fill="#fff" stroke="none"/>' +
                   '<g class="a-flap"><path d="M14,30 q-5,6 -2,12" stroke-width="2.4"/></g><g class="a-flap a-flap--r"><path d="M34,30 q5,6 2,12" stroke-width="2.4"/></g>' +
                   '<g class="a-eyes"><circle cx="21.5" cy="20" r="1.3" fill="#fff" stroke="none"/><circle cx="26.5" cy="20" r="1.3" fill="#fff" stroke="none"/></g><path d="M22,24 l2,2 l2,-2 Z" fill="#f0a37a" stroke="#f0a37a"/>' +
                   '<path d="M19,50 h-4 M29,50 h4" stroke="#f0a37a" stroke-width="2.4"/>') },
-    rocket:     { name: 'Rocky', live: true, svg: svg('#8a9bb0',
+    rocket:     { name: 'Rocket', live: true, svg: svg('#8a9bb0',
                   '<g class="a-flame"><path d="M20,44 q4,10 8,0 q-2,4 -4,8 q-2,-4 -4,-8 Z" fill="#fbefcb" stroke="#f0a37a"/></g>' +
                   '<path d="M18,40 V22 q0,-12 6,-18 q6,6 6,18 v18 Z" fill="#e9eef5"/><circle cx="24" cy="22" r="3.5" fill="#d4e6cf"/>' +
                   '<path d="M18,30 l-5,10 h5 Z M30,30 l5,10 h-5 Z" fill="#f9d6cf" stroke="#d9766a"/>') },
@@ -90,7 +90,7 @@
                   '<circle cx="24" cy="40" r="10" fill="#fff"/><circle cx="24" cy="24" r="7" fill="#fff"/>' +
                   '<path d="M14,36 l-6,-5 M34,36 l6,-5" stroke="#b89a7a" stroke-width="1.6"/><path d="M19,17 h10 M20,17 v-5 h8 v5" fill="#6b6b6b" stroke="#6b6b6b"/>' +
                   '<path d="M21.5,23 l.1,.1 M26.5,23 l.1,.1" stroke="#222" stroke-width="2"/><path d="M24,25 l5,1 l-5,1 Z" fill="#f0a37a" stroke="#f0a37a"/><path d="M24,37 l.1,.1 M24,42 l.1,.1" stroke="#222" stroke-width="2"/>') },
-    house:      { name: 'Tiny Home', live: true, svg: svg('#b89a7a',
+    house:      { name: 'House', live: true, svg: svg('#b89a7a',
                   '<g class="a-float"><circle cx="33" cy="12" r="2.5" fill="#f4f4f4" stroke="#c9c9c9"/><circle cx="36" cy="7" r="1.8" fill="#f4f4f4" stroke="#c9c9c9"/></g>' +
                   '<path d="M30,16 h4 v8 h-4 Z" fill="#c98a7a" stroke="#c98a7a"/><path d="M10,30 L24,16 L38,30 Z" fill="#f3dcd2" stroke="#c98a7a"/>' +
                   '<path d="M13,30 h22 v20 h-22 Z" fill="#fff8ee"/><path d="M21,50 v-9 h6 v9" fill="#d4e6cf" stroke="#5f8f5a"/><path d="M15,34 h5 v5 h-5 Z M28,34 h5 v5 h-5 Z" fill="#e9edf8" stroke="#8a9bb0"/>') },
@@ -98,80 +98,80 @@
                   '<g class="a-twinkle"><path d="M24,14 l3.5,8 l8.5,.8 l-6.5,5.8 l2,8.4 l-7.5,-4.5 l-7.5,4.5 l2,-8.4 l-6.5,-5.8 l8.5,-.8 Z" fill="#fbefcb"/>' +
                   '<g class="a-eyes"><path d="M21.5,26 l.1,.1 M26.5,26 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M22,29.5 q2,1.5 4,0" stroke="#222" stroke-width="1.1"/></g>' +
                   '<path d="M24,36 v14" stroke="#c9c9c9" stroke-dasharray="2 2"/>') },
-    duck:       { name: 'Quackers', live: true, svg: svg('#d9ac3c',
+    duck:       { name: 'Duck', live: true, svg: svg('#d9ac3c',
                   '<g class="a-bob"><ellipse cx="22" cy="40" rx="12" ry="8" fill="#fbefcb"/><circle cx="28" cy="26" r="7" fill="#fbefcb"/>' +
                   '<path d="M34,26 l7,2 l-7,2 Z" fill="#f0a37a" stroke="#f0a37a"/><g class="a-eyes"><circle cx="30" cy="24" r="1.2" fill="#222" stroke="none"/></g>' +
                   '<path d="M10,38 q-3,3 1,5" stroke-width="1.8"/></g>') },
-    dumpling:   { name: 'Dumpy', live: true, svg: svg('#d9b98a',
+    dumpling:   { name: 'Dumpling', live: true, svg: svg('#d9b98a',
                   '<path d="M10,44 q14,-26 28,0 Z" fill="#fff8ee"/><path d="M10,44 q14,8 28,0" fill="#fff8ee"/>' +
                   '<path d="M16,32 l-1,-3 M20,27 l-1,-3 M24,25 v-3 M28,27 l1,-3 M32,32 l1,-3" stroke-width="1.2"/>' +
                   '<g class="a-eyes"><path d="M20,38 q1.5,-2 3,0 M25,38 q1.5,-2 3,0" stroke="#222" stroke-width="1.2"/></g><circle cx="18" cy="41" r="1.4" fill="#f9e1e7" stroke="none"/><circle cx="30" cy="41" r="1.4" fill="#f9e1e7" stroke="none"/>') },
     // numbers, symbols and other things that have no business growing in a field
-    six:        { name: 'Liu Liu Liu', live: true, svg: svg('#c0673f', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#c0673f" stroke="none">666</text>' + '</g>') },
-    pi:         { name: 'Pie',        live: true, svg: svg('#2f7f8a', '<g class="a-head">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="36" font-weight="700" fill="#2f7f8a" stroke="none">π</text>' + '</g>') },
-    sigma:      { name: 'Summy',      live: true, svg: svg('#b8862b', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="34" font-weight="700" fill="#b8862b" stroke="none">Σ</text>' + '</g>') },
-    huh:        { name: 'Huh?',       live: true, svg: svg('#b7566b', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="38" font-weight="700" fill="#b7566b" stroke="none">?</text>' + '</g>') },
-    infinity:   { name: 'Loopy',      live: true, svg: svg('#7d5ba6',
+    six:        { name: '666', live: true, svg: svg('#c0673f', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#c0673f" stroke="none">666</text>' + '</g>') },
+    pi:         { name: 'π',        live: true, svg: svg('#2f7f8a', '<g class="a-head">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="36" font-weight="700" fill="#2f7f8a" stroke="none">π</text>' + '</g>') },
+    sigma:      { name: 'Σ',      live: true, svg: svg('#b8862b', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="34" font-weight="700" fill="#b8862b" stroke="none">Σ</text>' + '</g>') },
+    huh:        { name: '?',       live: true, svg: svg('#b7566b', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="38" font-weight="700" fill="#b7566b" stroke="none">?</text>' + '</g>') },
+    infinity:   { name: '∞',      live: true, svg: svg('#7d5ba6',
                   '<g class="a-float"><path d="M24,36 C20,28 10,28 10,36 C10,44 20,44 24,36 C28,28 38,28 38,36 C38,44 28,44 24,36" stroke-width="2.6"/>' +
                   '<g class="a-eyes"><path d="M15,35 l.1,.1 M33,35 l.1,.1" stroke="#222" stroke-width="2"/></g></g><path d="M12,50 h24" stroke="#c9c9c9" stroke-width="1.2"/>') },
-    gamepad:    { name: 'Gamer',      live: true, svg: svg('#555',
+    gamepad:    { name: 'Gamepad',      live: true, svg: svg('#555',
                   '<g class="a-bob"><rect x="6" y="30" width="36" height="18" rx="9" fill="#eef0f3"/><path d="M15,35 v8 M11,39 h8" stroke-width="1.8"/>' +
                   '<g class="a-light"><circle cx="32" cy="37" r="1.9" fill="#b7566b" stroke="none"/><circle cx="37" cy="41" r="1.9" fill="#4f7a45" stroke="none"/></g></g>') },
-    mouse:      { name: 'Clicky',     live: true, svg: svg('#555',
+    mouse:      { name: 'Mouse',     live: true, svg: svg('#555',
                   '<path d="M24,24 q0,-7 6,-9 q6,-2 6,-9" stroke="#aaa" stroke-width="1.4"/>' +
                   '<g class="a-bob"><path d="M15,50 v-16 q0,-10 9,-10 q9,0 9,10 v16 Z" fill="#eef0f3"/><path d="M24,24 v10 M15,34 h18" stroke-width="1.2"/>' +
                   '<g class="a-light"><rect x="22.5" y="27" width="3" height="4.5" rx="1.5" fill="#2f7f8a" stroke="none"/></g></g>') },
-    headphones: { name: 'Beats',      live: true, svg: svg('#555',
+    headphones: { name: 'Headphones',      live: true, svg: svg('#555',
                   '<path d="M11,42 v-12 q0,-14 13,-14 q13,0 13,14 v12" stroke-width="2.2"/><rect x="7" y="36" width="8" height="13" rx="3" fill="#dfe6ef"/><rect x="33" y="36" width="8" height="13" rx="3" fill="#dfe6ef"/>' +
                   '<g class="a-float"><path d="M43,16 v9 M43,16 l4,-1.5 v8" stroke="#7d5ba6" stroke-width="1.4"/><circle cx="41.5" cy="25.5" r="1.6" fill="#7d5ba6" stroke="none"/><circle cx="45.5" cy="23" r="1.6" fill="#7d5ba6" stroke="none"/></g>') },
-    laptop:     { name: 'Lappy',      live: true, svg: svg('#555',
+    laptop:     { name: 'Laptop',      live: true, svg: svg('#555',
                   '<rect x="10" y="22" width="28" height="20" rx="2" fill="#eef0f3"/><path d="M5,46 h38 l-3,4 h-32 Z" fill="#dfe6ef"/>' +
                   '<path d="M15,28 h8 M15,32 h12 M15,36 h5" stroke="#4f7a45" stroke-width="1.5"/><rect class="a-light" x="21.5" y="34" width="2" height="4" fill="#4f7a45" stroke="none"/>') },
-    coffee:     { name: 'Latte',      live: true, svg: svg('#8a6a4a',
+    coffee:     { name: 'Coffee',      live: true, svg: svg('#8a6a4a',
                   '<path d="M14,30 h20 v12 q0,8 -10,8 q-10,0 -10,-8 Z" fill="#fff8ee"/><path d="M34,33 q7,0 7,5 q0,5 -7,5"/><path d="M12,30 h24" stroke-width="1.4"/>' +
                   '<g class="a-float"><path d="M19,25 q-2,-3 0,-6 M24,24 q-2,-3 0,-6 M29,25 q-2,-3 0,-6" stroke="#c9c9c9" stroke-width="1.4"/></g>') },
-    heart:      { name: 'Lovey',      live: true, svg: svg('#b7566b',
+    heart:      { name: 'Heart',      live: true, svg: svg('#b7566b',
                   '<g class="a-twinkle"><path d="M24,48 C10,38 8,30 14,25 q6,-4 10,3 q4,-7 10,-3 c6,5 4,13 -10,23 Z" fill="#f9e1e7"/>' +
                   '<g class="a-eyes"><path d="M20,33 l.1,.1 M28,33 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M21.5,37 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/></g>') },
-    cloud:      { name: 'Puffy',      live: true, svg: svg('#9bb3c9',
+    cloud:      { name: 'Cloud',      live: true, svg: svg('#9bb3c9',
                   '<g class="a-float"><path d="M12,40 q-6,0 -6,-6 q0,-6 7,-5 q1,-9 10,-9 q9,0 10,8 q7,-1 7,6 q0,6 -6,6 Z" fill="#f4f8fc"/>' +
                   '<g class="a-eyes"><path d="M19,33 l.1,.1 M27,33 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M21,36.5 q2,1.8 4,0" stroke="#222" stroke-width="1.1"/></g>' +
                   '<path d="M16,45 l-1,3 M24,45 l-1,3 M32,45 l-1,3" stroke-width="1.4"/>') },
-    moon:       { name: 'Luna',       live: true, svg: svg('#d9ac3c',
+    moon:       { name: 'Moon',       live: true, svg: svg('#d9ac3c',
                   '<g class="a-float"><path d="M28,16 A16,16 0 1 0 28,48 A22,22 0 0 1 28,16 Z" fill="#fbefcb"/><path d="M15,30 q2,-1.5 4,0" stroke="#222" stroke-width="1.1"/></g>' +
                   '<g class="a-twinkle"><path d="M39,22 l1.2,3 l3,1.2 l-3,1.2 l-1.2,3 l-1.2,-3 l-3,-1.2 l3,-1.2 Z" fill="#fbefcb"/></g>') },
     bulb:       { name: 'Idea',       live: true, svg: svg('#8a6a4a',
                   '<g class="a-light a-light--slow"><path d="M12,16 l-4,-2 M36,16 l4,-2 M24,7 v-3 M15,8 l-2,-3 M33,8 l2,-3" stroke="#d9ac3c" stroke-width="1.6"/></g>' +
                   '<path d="M14,23 a10,10 0 1 1 20,0 q0,6 -5,10 v3 h-10 v-3 q-5,-4 -5,-10 Z" fill="#fbefcb" stroke="#d9ac3c"/>' +
                   '<path d="M19,40 h10 v6 q0,3 -3,3 h-4 q-3,0 -3,-3 Z" fill="#dfe6ef"/><path d="M19,44 h10" stroke-width="1.2"/>') },
-    brain:      { name: 'Big Brain',  live: true, svg: svg('#b7566b',
+    brain:      { name: 'Brain',  live: true, svg: svg('#b7566b',
                   '<g class="a-twinkle"><path d="M24,48 q-13,2 -14,-11 q-2,-15 14,-17 q16,2 14,17 q-1,13 -14,11 Z" fill="#f9e1e7"/>' +
                   '<path d="M24,20 v28 M13,34 q5,-3 11,0 q6,3 11,0 M15,27 q4,-2 9,1 M24,41 q5,-2 9,1" stroke-width="1.2"/></g>') },
-    clock:      { name: 'Ticky',      live: true, svg: svg('#555',
+    clock:      { name: 'Clock',      live: true, svg: svg('#555',
                   '<circle cx="24" cy="30" r="15" fill="#fff"/><path d="M24,17 v2 M24,41 v2 M11,30 h2 M35,30 h2" stroke-width="1.6"/>' +
                   '<g class="a-spin"><path d="M24,30 l1,-9" stroke-width="2"/></g><path d="M24,30 h6" stroke-width="2"/><circle cx="24" cy="30" r="1.5" fill="#555"/>' +
                   '<path d="M18,45 l-2,5 M30,45 l2,5" stroke-width="1.8"/>') },
-    note:       { name: 'Doremi',     live: true, svg: svg('#7d5ba6',
+    note:       { name: 'Note',     live: true, svg: svg('#7d5ba6',
                   '<g class="a-bob"><path d="M20,45 v-24 l14,-4 v22" stroke-width="2.2"/><ellipse cx="16" cy="45" rx="4.5" ry="3.2" fill="#e9edf8"/><ellipse cx="30" cy="39" rx="4.5" ry="3.2" fill="#e9edf8"/></g>') },
-    atom:       { name: 'Atomy',      live: true, svg: svg('#2f7f8a',
+    atom:       { name: 'Atom',      live: true, svg: svg('#2f7f8a',
                   '<g class="a-spin a-spin--center"><ellipse cx="24" cy="30" rx="16" ry="6"/><ellipse cx="24" cy="30" rx="16" ry="6" transform="rotate(60 24 30)"/><ellipse cx="24" cy="30" rx="16" ry="6" transform="rotate(-60 24 30)"/></g>' +
                   '<circle cx="24" cy="30" r="3" fill="#2f7f8a"/><path d="M24,36 v14" stroke="#c9c9c9" stroke-dasharray="2 2"/>') },
-    wifi:       { name: 'Wiffy',      live: true, svg: svg('#2f7f8a',
+    wifi:       { name: 'Wi-Fi',      live: true, svg: svg('#2f7f8a',
                   '<circle cx="24" cy="46" r="2.6" fill="#2f7f8a"/><g class="a-light a-light--slow"><path d="M16,38 q8,-7 16,0 M10,31 q14,-12 28,0 M4,24 q20,-18 40,0" stroke-width="2.2"/></g>') },
-    diamond:    { name: 'Bling',      live: true, svg: svg('#2f7f8a',
+    diamond:    { name: 'Diamond',      live: true, svg: svg('#2f7f8a',
                   '<g class="a-twinkle"><path d="M12,30 l6,-8 h12 l6,8 l-12,18 Z" fill="#e3f3f5"/><path d="M12,30 h24 M18,22 l6,8 l6,-8 M24,30 v18" stroke-width="1.2"/></g>') },
-    fridge:     { name: 'Chilly',     live: true, svg: svg('#555',
+    fridge:     { name: 'Fridge',     live: true, svg: svg('#555',
                   '<rect x="13" y="6" width="22" height="44" rx="2" fill="#eef0f3"/><path d="M13,22 h22 M31,11 v6 M31,27 v8" stroke-width="1.6"/>' +
                   '<g class="a-eyes"><path d="M20,32 l.1,.1 M26,32 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M21,37 q2,2 4,0" stroke="#222" stroke-width="1.1"/>' +
                   '<path d="M16,12 l-3,-3 M15,16 l-4,-1" stroke="#9bb3c9" stroke-width="1.2"/>') },
-    icecream:   { name: 'Scoopy',     live: true, svg: svg('#c98a7a',
+    icecream:   { name: 'Ice cream',     live: true, svg: svg('#c98a7a',
                   '<path d="M16,30 l8,20 l8,-20 Z" fill="#f3dcd2"/><path d="M18,35 h12 M20,40 h8" stroke-width="1"/>' +
                   '<g class="a-bob"><circle cx="24" cy="24" r="9" fill="#f9e1e7" stroke="#e9a6b8"/><circle cx="24" cy="13" r="7" fill="#fbefcb" stroke="#f1c45e"/><path d="M29,8 l3,-4" stroke="#b7566b" stroke-width="1.8"/>' +
                   '<g class="a-eyes"><path d="M21,23 l.1,.1 M27,23 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M22,27 q2,1.5 4,0" stroke="#222" stroke-width="1.1"/></g>') },
     butt:       { name: 'Booty',      live: true, svg: svg('#e9a6b8',
                   '<g class="a-bob"><path d="M10,44 q0,-16 14,-16 q14,0 14,16 q0,6 -7,6 q-5,0 -7,-5 q-2,5 -7,5 q-7,0 -7,-6 Z" fill="#fbe3e8"/><path d="M24,33 v12" stroke-width="1.6"/>' +
                   '<circle cx="16" cy="42" r="1.7" fill="#f6b8c6" stroke="none"/><circle cx="32" cy="42" r="1.7" fill="#f6b8c6" stroke="none"/></g>') },
-    book:       { name: 'Bookie',     live: true, svg: svg('#7d5ba6',
+    book:       { name: 'Book',     live: true, svg: svg('#7d5ba6',
                   '<path d="M8,20 h14 q2,0 2,2 v28 q-2,-2 -4,-2 h-12 Z M40,20 h-14 q-2,0 -2,2 v28 q2,-2 4,-2 h12 Z" fill="#fff8ee"/>' +
                   '<path d="M12,27 h8 M12,32 h8 M12,37 h6 M28,27 h8 M28,32 h8 M28,37 h6" stroke="#c9c9c9" stroke-width="1.2"/>' +
                   '<g class="a-flap a-flap--r"><path d="M26,22 q6,-2 12,2 v24 q-6,-2 -12,0 Z" fill="#fff"/></g>') }
