@@ -464,5 +464,5 @@ a.kw:hover { border-bottom-color: currentColor; }
   &:hover { transform: translateY(-3px); background: rgba(255,255,255,.7); color: $home-ink; }
   &:active { transform: scale(.92); }
 }
-.plant-note { margin: .4em 0 0 .6em; min-height: 1.4em; font-family: "Caveat", "Comic Sans MS", cursive; font-size: 1.25rem; color: #555; }
+.plant-note { margin: .5em 0 0 .6em; min-height: 1.4em; font-size: .78rem; color: $home-muted; }
 .garden-field { min-height: 150vh; }
