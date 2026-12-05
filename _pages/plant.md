@@ -28,12 +28,18 @@ hide_footer: true   # nothing but the field down there
 </details>
 
 <div class="garden-field" aria-hidden="true"></div>
+<div class="plant-toast" id="plant-toast" aria-hidden="true"></div>
 
 <script>
 (function () {
   function ready(fn) { if (window.Garden) fn(); else setTimeout(function () { ready(fn); }, 30); }
   ready(function () {
-    var grid = document.getElementById('plant-grid'), note = document.getElementById('plant-status');
+    var grid = document.getElementById('plant-grid'), note = document.getElementById('plant-status'), toast = document.getElementById('plant-toast'), hideT;
+    // the page scrolls to the thing that grew, so the message also floats at the bottom of the screen for a bit
+    function say(msg) {
+      note.textContent = msg; toast.textContent = msg; toast.classList.add('plant-toast--show');
+      clearTimeout(hideT); hideT = setTimeout(function () { toast.classList.remove('plant-toast--show'); }, 3800);
+    }
     Object.keys(Garden.items).forEach(function (key) {
       var it = Garden.items[key];
       var b = document.createElement('button'); b.type = 'button'; b.className = 'plant-btn'; b.dataset.plant = key;
@@ -41,17 +47,17 @@ hide_footer: true   # nothing but the field down there
       b.addEventListener('click', function () {
         if (it.feed) {
           var f = Garden.fertilize(key);
-          if (!f) { note.textContent = 'nothing down there to fertilize yet. plant something first?'; return; }
+          if (!f) { say('nothing down there to fertilize yet. plant something first?'); return; }
           var who = f.target.toLowerCase();
-          note.textContent = it.feed < 0 ? 'ew. a ' + who + ' got the toxic stuff and shrank' + (f.level < -1 ? ' some more' : '')
+          say(it.feed < 0 ? 'ew. a ' + who + ' got the toxic stuff and shrank' + (f.level < -1 ? ' some more' : '')
                            : it.feed > 1 ? 'oooh. a ' + who + ' got the golden fertilizer and shot up'
-                           : 'plop. a ' + who + ' got fertilized and grew' + (f.level > 1 ? ' again' : '');
-          f.saved.then(function (ok) { if (!ok) note.textContent = 'hmm, the fertilizer did not stick. try again?'; });
+                           : 'plop. a ' + who + ' got fertilized and grew' + (f.level > 1 ? ' again' : ''));
+          f.saved.then(function (ok) { if (!ok) say('hmm, the fertilizer did not stick. try again?'); });
           return;
         }
         var p = Garden.plant(key);
-        note.textContent = 'a ' + it.name.toLowerCase() + ' just sprouted somewhere down there';
-        p.saved.then(function (ok) { if (!ok) note.textContent = 'hmm, that ' + it.name.toLowerCase() + ' did not take root. try again?'; });
+        say('a ' + it.name.toLowerCase() + ' just sprouted somewhere down there');
+        p.saved.then(function (ok) { if (!ok) say('hmm, that ' + it.name.toLowerCase() + ' did not take root. try again?'); });
       });
       grid.appendChild(b);
     });

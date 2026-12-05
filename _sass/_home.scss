@@ -472,3 +472,10 @@ a.kw:hover { border-bottom-color: currentColor; }
 }
 .plant-note { margin: .5em 0 0 .6em; min-height: 1.4em; font-size: .78rem; color: $home-muted; }
 .garden-field { min-height: 150vh; }
+/* floating message after planting / fertilizing: the page scrolls away from the note, so this follows */
+.plant-toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 20; transform: translate(-50%, 12px);
+  background: rgba(255,255,255,.9); border-radius: 999px; padding: .55em 1.2em; font-size: .85rem; color: $home-ink;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: 90vw;
+  &--show { opacity: 1; transform: translate(-50%, 0); }
+}
