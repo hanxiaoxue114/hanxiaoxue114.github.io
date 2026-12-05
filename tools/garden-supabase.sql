@@ -20,10 +20,14 @@ create policy "plots are public"   on public.plots for select to anon using (tru
 -- anyone may plant one thing, within sane bounds; nobody may edit or dig up (no update/delete policy)
 create policy "anyone can plant"   on public.plots for insert to anon
   with check (
-    item in ('grass','sprout','fern','clover','wheat','flower','potato','carrot','tomato','pumpkin','corn',
-             'radish','strawberry','eggplant','watermelon','sunflower','cactus','mushroom','seedling','cat','dog','robot')
+    item ~ '^[a-z]{2,16}$'
     and x between 0 and 1000 and y between 0 and 4000 and v between 0 and 8
   );
 
 grant select, insert on public.plots to anon;
 create index if not exists plots_t_idx on public.plots (t desc);
+
+-- Already ran an older version with a fixed item list? Replace the insert policy:
+--   drop policy "anyone can plant" on public.plots;
+--   create policy "anyone can plant" on public.plots for insert to anon
+--     with check (item ~ '^[a-z]{2,16}$' and x between 0 and 1000 and y between 0 and 4000 and v between 0 and 8);

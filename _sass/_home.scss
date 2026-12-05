@@ -415,7 +415,20 @@ a.kw:hover { border-bottom-color: currentColor; }
   .a-arm--r { transform-origin: 0 50%;    animation-direction: alternate-reverse; }
   .a-light  { animation: a-light calc(.7s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
   .a-light--slow { animation-duration: calc(1.6s * var(--pace, 1)); }
+  .a-wave   { transform-origin: 0 100%;   animation: a-wave   calc(.9s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
+  .a-float  { animation: a-float  calc(2.4s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
+  .a-flap   { transform-origin: 100% 0;   animation: a-flap   calc(.5s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
+  .a-flap--r{ transform-origin: 0 0;      animation-direction: alternate-reverse; }
+  .a-flame  { transform-origin: 50% 0;    animation: a-flame  calc(.25s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
+  .a-twinkle{ transform-origin: 50% 50%;  animation: a-twinkle calc(1.6s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
+  .a-bob    { transform-origin: 50% 100%; animation: a-bob    calc(1.4s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
 }
+@keyframes a-wave    { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+@keyframes a-float   { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes a-flap    { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes a-flame   { from { transform: scaleY(.75); } to { transform: scaleY(1.15); } }
+@keyframes a-twinkle { from { transform: scale(.94) rotate(-4deg); opacity: .85; } to { transform: scale(1.06) rotate(4deg); opacity: 1; } }
+@keyframes a-bob     { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-1px); } }
 @keyframes plot-pop  { from { transform: scale(0); } to { transform: none; } }
 @keyframes a-tail    { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
 @keyframes a-wag     { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
@@ -434,7 +447,7 @@ a.kw:hover { border-bottom-color: currentColor; }
   summary { list-style: none; cursor: inherit; display: inline-block; &::-webkit-details-marker { display: none; } }
   &__art { display: block; overflow: visible; }
   &__label { font-family: "Caveat", "Comic Sans MS", cursive; font-size: 30px; font-weight: 600; fill: #222; transition: fill .15s; }
-  &__shovel { fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform-origin: 262px 80px; }
+  &__shovel { fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform-origin: 362px 80px; }
   summary:hover &__label { fill: $home-accent; }
   summary:hover &__shovel { transform: rotate(-8deg); }
   &[open] &__shovel { transform: rotate(-14deg) translateY(-3px); }
