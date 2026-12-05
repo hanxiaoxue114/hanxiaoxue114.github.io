@@ -422,12 +422,15 @@ a.kw:hover { border-bottom-color: currentColor; }
   .a-flame  { transform-origin: 50% 0;    animation: a-flame  calc(.25s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
   .a-twinkle{ transform-origin: 50% 50%;  animation: a-twinkle calc(1.6s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
   .a-bob    { transform-origin: 50% 100%; animation: a-bob    calc(1.4s * var(--pace, 1)) ease-in-out var(--phase, 0s) infinite alternate; }
+  .a-spin   { transform-origin: 50% 100%; animation: a-spin   calc(8s * var(--pace, 1)) linear var(--phase, 0s) infinite; }
+  .a-spin--center { transform-origin: 50% 50%; }
 }
 @keyframes a-wave    { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
 @keyframes a-float   { from { transform: translateY(0); } to { transform: translateY(-3px); } }
 @keyframes a-flap    { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
 @keyframes a-flame   { from { transform: scaleY(.75); } to { transform: scaleY(1.15); } }
 @keyframes a-twinkle { from { transform: scale(.94) rotate(-4deg); opacity: .85; } to { transform: scale(1.06) rotate(4deg); opacity: 1; } }
+@keyframes a-spin    { to { transform: rotate(360deg); } }
 @keyframes a-bob     { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-1px); } }
 @keyframes plot-pop  { from { transform: scale(0); } to { transform: none; } }
 @keyframes a-tail    { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
@@ -446,8 +449,8 @@ a.kw:hover { border-bottom-color: currentColor; }
   max-width: 760px; margin: .5em auto 0;
   summary { list-style: none; cursor: inherit; display: inline-block; &::-webkit-details-marker { display: none; } }
   &__art { display: block; overflow: visible; }
-  &__label { font-family: "Caveat", "Comic Sans MS", cursive; font-size: 30px; font-weight: 600; fill: #222; transition: fill .15s; }
-  &__shovel { fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform-origin: 362px 80px; }
+  &__label { font-family: "Nunito", sans-serif; font-size: 19px; font-weight: 600; fill: #333; transition: fill .15s; }
+  &__shovel { fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform-origin: 322px 80px; }
   summary:hover &__label { fill: $home-accent; }
   summary:hover &__shovel { transform: rotate(-8deg); }
   &[open] &__shovel { transform: rotate(-14deg) translateY(-3px); }

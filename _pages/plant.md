@@ -6,12 +6,12 @@ author_profile: false
 ---
 
 <details class="plant-call">
-  <summary aria-label="Plant something at my page?">
+  <summary aria-label="Plant something at my page">
     <!-- handwritten invitation + hand-drawn arrow pointing down at the field -->
-    <svg class="plant-call__art" viewBox="0 0 420 110" width="420" height="110" aria-hidden="true">
-      <text class="plant-call__label" x="12" y="40">Plant something at my page?</text>
+    <svg class="plant-call__art" viewBox="0 0 380 110" width="380" height="110" aria-hidden="true">
+      <text class="plant-call__label" x="12" y="40">Plant something at my page</text>
       <!-- hand-drawn shovel stuck in the field: D handle, shaft, blade half in the soil -->
-      <g class="plant-call__shovel"><g transform="translate(100,0)">
+      <g class="plant-call__shovel"><g transform="translate(60,0)">
         <path d="M262,22 q-9,0 -9,8 q0,8 9,8 q9,0 9,-8 q0,-8 -9,-8 Z M258,30 h8" fill="#fff"/>
         <path d="M262,38 L261,70" stroke-width="2.2"/>
         <path d="M252,70 q10,-4 20,0 L271,88 q-9,10 -18,0 Z" fill="#dfe6ef"/>
