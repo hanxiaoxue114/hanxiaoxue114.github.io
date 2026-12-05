@@ -273,7 +273,7 @@
     d.innerHTML = art;
     if (grow) {  // grow = { level, last }: net growth steps and the last fertilizer dropped here
       var lv = Math.max(-2, Math.min(6, grow.level));
-      d.classList.add('plot--fed'); d.style.setProperty('--grow', (1 + lv * 0.3).toFixed(2)); d.innerHTML += pile(grow.last);
+      d.classList.add('plot--fed'); d.style.setProperty('--grow', (1 + lv * 0.3).toFixed(2));
       d.title += lv < 0 ? ' (poisoned)' : ' (fertilized)';
     }
     return d;
@@ -306,7 +306,10 @@
     render();
     var at = place(target), node = null;
     Array.prototype.forEach.call(ensureLayer().children, function (n) { if (!node && n.classList.contains('plot--fed') && n.style.left === at.x + 'px' && n.style.top === at.y + 'px') node = n; });
-    if (node) node.classList.add('plot--fresh');
+    if (node) {  // the pile shows for a moment and sinks into the soil; only the growth stays
+      node.classList.add('plot--fresh'); node.insertAdjacentHTML('beforeend', pile(kind));
+      var pl = node.lastChild; pl.addEventListener('animationend', function () { pl.remove(); });
+    }
     showSpot(at.y);
     p.target = ITEMS[target.item].name; p.level = (feeds()[spotKey(target)] || { level: 0 }).level;
     return p;
