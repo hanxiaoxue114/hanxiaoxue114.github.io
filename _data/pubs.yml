@@ -1,7 +1,9 @@
 # Publications shown on /publications/ (and the "Research in focus" cards).
 # badge: short venue name shown in the icon; kind: conference | journal | preprint
 # logo: optional file in images/venues/ — shown instead of the badge text when present
-# theme: optional research theme shown on /research/ — verifiability | interpretability | generalizability
+# theme: optional research theme(s) shown on /research/ (a string, or a list when a paper belongs to several)
+#        trust:        verifiability | interpretability | generalizability
+#        applications: healthcare | social | science
 - section: Preprints
   items:
     - badge: arXiv
@@ -53,7 +55,7 @@
       kind: conference
       venue: "CIKM 2026 · Oral"
       title: "Discovering Hierarchy-Grounded Domains with Adaptive Granularity for Clinical Domain Generalization"
-      theme: generalizability
+      theme: [generalizability, healthcare]
       authors: "Pengfei Hu, <strong>Xiaoxue Han</strong>, Fei Wang, Yue Ning"
       links:
         - { name: Paper, url: "https://yue-ning.github.io/docs/CIKM26-UdonCare.pdf" }
@@ -74,7 +76,7 @@
       kind: conference
       venue: "EMNLP 2025 · Findings"
       title: "No Black Boxes: Interpretable and Interactable Predictive Healthcare with Knowledge-Enhanced Agentic Causal Discovery"
-      theme: interpretability
+      theme: [interpretability, healthcare]
       authors: "<strong>Xiaoxue Han</strong>, Pengfei Hu, Chang Lu, Jun-En Ding, Feng Liu, Yue Ning"
       links:
         - { name: ACL Anthology, url: "https://aclanthology.org/2025.findings-emnlp.1271/" }
@@ -108,7 +110,7 @@
       kind: conference
       venue: "ICDM 2022 · Long Paper"
       title: "Text-enhanced Multi-Granularity Temporal Graph Learning for Event Prediction"
-      theme: interpretability
+      theme: [interpretability, social]
       authors: "<strong>Xiaoxue Han</strong>, Yue Ning"
       links:
         - { name: IEEE, url: "https://ieeexplore.ieee.org/document/10027692" }
@@ -120,6 +122,7 @@
       kind: conference
       venue: "ASME IDETC 2020"
       title: "Autonomous Cricothyroid Membrane Detection Using Neural Networks for First-Aid Surgical Airway Management"
+      theme: healthcare
       authors: "<strong>Xiaoxue Han</strong>, Hailin Ren, Pinhas Ben-Tzvi"
       links:
         - { name: DOI, url: "https://doi.org/10.1115/DETC2020-22190" }
@@ -131,7 +134,7 @@
       kind: conference
       venue: "ACM AI Leadership Summit 2026"
       title: "Domain-Adaptive Reservoir Inflow Forecasting via Invariant-Basis Representation Decomposition"
-      theme: generalizability
+      theme: [generalizability, science]
       authors: "Haojun Song, Pengfei Hu, <strong>Xiaoxue Han</strong>, Yue Ning, Dan Lu, Ming Fan"
       links: []
     - badge: AAAI
@@ -140,7 +143,7 @@
       kind: conference
       venue: "AAAI 2026 · Workshop on AI for Environmental Science"
       title: "HydroDCM: Hydrological Domain-Conditioned Modulation for Cross-Reservoir Inflow Prediction"
-      theme: generalizability
+      theme: [generalizability, science]
       authors: "Pengfei Hu, Ming Fan, <strong>Xiaoxue Han</strong>, Chang Lu, Yue Ning, Dan Lu"
       links: []
     - badge: ICDM
@@ -149,7 +152,7 @@
       kind: conference
       venue: "ICDM 2025 · Workshop on Data Mining in Earth System Science (DMESS)"
       title: "AdaTrip: Adaptive Graph on Transformer for Multi-Reservoir Inflow Prediction"
-      theme: generalizability
+      theme: science
       authors: "Pengfei Hu, Ming Fan, <strong>Xiaoxue Han</strong>, Chang Lu, Wei Zhang, Hyun Kang, Yue Ning, Dan Lu"
       links:
         - { name: arXiv, url: "https://arxiv.org/abs/2511.07649" }
@@ -159,7 +162,7 @@
       kind: conference
       venue: "ICDM 2025 · Undergraduate & High School Symposium"
       title: "Learning for Inflation Forecasting with Dynamic Feature Spaces"
-      theme: generalizability
+      theme: [generalizability, social]
       authors: "Zakariyya Scavotto, <strong>Xiaoxue Han</strong>, Yue Ning"
       links: []
     - badge: BigData
@@ -168,7 +171,7 @@
       kind: conference
       venue: "IEEE BigData 2024 · Workshop on Big Data and AI for Healthcare"
       title: "MPLite: Multi-Aspect Pretraining for Mining Clinical Health Records"
-      theme: generalizability
+      theme: [generalizability, healthcare]
       authors: "Eric Yang, Pengfei Hu, <strong>Xiaoxue Han</strong>, Yue Ning"
       links:
         - { name: Paper, url: "/files/MPLite_paper.pdf" }
@@ -180,7 +183,7 @@
       kind: journal
       venue: "Environmental Modelling & Software, Vol. 199, 2026"
       title: "AGFormer: Adaptive Spatiotemporal Graph Informed Transformer for Multi-Reservoir Inflow Forecasting"
-      theme: generalizability
+      theme: science
       authors: "Ming Fan, Pengfei Hu, <strong>Xiaoxue Han</strong>, Wei Zhang, Hyun Kang, Yue Ning, Dan Lu"
       links:
         - { name: ScienceDirect, url: "https://www.sciencedirect.com/science/article/abs/pii/S136481522600085X" }
@@ -190,6 +193,7 @@
       kind: journal
       venue: "Advances in Water Resources, 2025"
       title: "A computationally efficient hybrid neural network architecture for porous media: Integrating CNNs and GNNs for improved property predictions"
+      theme: science
       authors: "Qingqi Zhao, <strong>Xiaoxue Han</strong>, Ruichang Guo, Cheng Chen"
       links:
         - { name: ScienceDirect, url: "https://www.sciencedirect.com/science/article/abs/pii/S0309170824002689" }
@@ -200,6 +204,7 @@
       kind: journal
       venue: "Journal of Medical Devices, 2023"
       title: "Autonomous Cricothyroid Membrane Detection and Manipulation Using Neural Networks and a Robot Arm for First-Aid Surgical Airway Management"
+      theme: healthcare
       authors: "<strong>Xiaoxue Han</strong>, Hailin Ren, Jingyuan Qi, Pinhas Ben-Tzvi"
       links:
         - { name: ASME, url: "https://asmedigitalcollection.asme.org/medicaldevices/article-abstract/17/1/014502/1154444/" }

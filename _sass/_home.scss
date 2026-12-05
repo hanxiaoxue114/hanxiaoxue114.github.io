@@ -9,6 +9,13 @@ $home-line:   #e6e6e6;
 $kw-leaf:     #4f7a45;      // verifiability
 $kw-marigold: #b8862b;      // interpretability
 $kw-lake:     #2f7f8a;      // generalizability
+$kw-rose:     #b7566b;      // healthcare
+$kw-iris:     #7d5ba6;      // social science
+$kw-clay:     #c0673f;      // science
+
+/* leaf mouse cursor, same ink line-art as the frame; greener leaf over links */
+html, body { cursor: url("/images/cursor-leaf.svg") 2 2, auto; }
+a, button, summary, label, [role="button"], input[type="submit"] { cursor: url("/images/cursor-leaf-link.svg") 2 2, pointer; }
 
 .home {
   max-width: 1040px;
@@ -44,6 +51,9 @@ a.kw:hover { border-bottom-color: currentColor; }
 .kw--leaf     { color: $kw-leaf !important; }
 .kw--marigold { color: $kw-marigold !important; }
 .kw--lake     { color: $kw-lake !important; }
+.kw--rose     { color: $kw-rose !important; }
+.kw--iris     { color: $kw-iris !important; }
+.kw--clay     { color: $kw-clay !important; }
 
 /* ---- hero ---- */
 .hero {
@@ -94,8 +104,8 @@ a.kw:hover { border-bottom-color: currentColor; }
     fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round;
     pointer-events: none; transform-origin: 272px 294px; transition: transform .25s, stroke .15s;
   }
-  summary:hover &__label, summary:hover &__arrow { fill: $home-accent; }
-  summary:hover &__arrow { fill: none; stroke: $home-accent; }
+  summary:hover &__label { fill: $home-accent; }
+  summary:hover &__arrow { stroke: $home-accent; }
   &[open] &__arrow { transform: rotate(180deg); }
   &__list {
     list-style: none; margin: 0; padding: .55em 0 .1em;
@@ -163,6 +173,7 @@ a.kw:hover { border-bottom-color: currentColor; }
 
 /* ---- section blocks ---- */
 .block__title { margin: 0 0 1em; font-size: 1.55rem; line-height: 1.25; }
+.block__title--second { margin-top: 1.6em; padding-top: 1.4em; border-top: 1px dashed $home-line; }
 
 .threads {
   display: grid;
@@ -184,6 +195,9 @@ a.kw:hover { border-bottom-color: currentColor; }
   &--leaf     { --thread-accent: #{$kw-leaf}; }
   &--marigold { --thread-accent: #{$kw-marigold}; }
   &--lake     { --thread-accent: #{$kw-lake}; }
+  &--rose     { --thread-accent: #{$kw-rose}; }
+  &--iris     { --thread-accent: #{$kw-iris}; }
+  &--clay     { --thread-accent: #{$kw-clay}; }
   &__num {
     display: inline-block;
     font-family: $monospace;
@@ -281,6 +295,11 @@ a.kw:hover { border-bottom-color: currentColor; }
     &.venue-badge--journal .venue-badge__logo { max-height: 76px; }
   }
 }
+.pub-scholar {
+  margin: -.4em 0 1.2em; font-size: .92rem; color: $home-muted;
+  a { font-weight: 600; text-decoration: none; i { margin-right: .15em; } }
+  a:hover { text-decoration: underline; }
+}
 .pub-section {
   margin: 1.6em 0 .8em;
   font-size: 1.05rem;
@@ -297,9 +316,12 @@ a.kw:hover { border-bottom-color: currentColor; }
   &__lede { font-size: 1.02rem; line-height: 1.7; color: #444; max-width: 46em; margin: 0 0 1.2em; }
 }
 .research-toc {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: .6em;
-  li { margin: 0; }
+  display: flex; flex-wrap: wrap; gap: 1.2em 2.4em;
+  &__group { ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6em; li { margin: 0; } } }
+  &__heading {
+    display: block; margin: 0 0 .5em;
+    font-family: $monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: $home-muted;
+  }
   &__item {
     display: inline-flex; align-items: center; gap: .5em;
     padding: .45em 1em; border-radius: 999px;
@@ -312,7 +334,18 @@ a.kw:hover { border-bottom-color: currentColor; }
     &--leaf     { --thread-accent: #{$kw-leaf}; }
     &--marigold { --thread-accent: #{$kw-marigold}; }
     &--lake     { --thread-accent: #{$kw-lake}; }
+    &--rose     { --thread-accent: #{$kw-rose}; }
+    &--iris     { --thread-accent: #{$kw-iris}; }
+    &--clay     { --thread-accent: #{$kw-clay}; }
   }
+}
+.research-part {
+  margin: 2.2em 0 1em; padding: 0 .2em;
+  font-size: 1.5rem; line-height: 1.2; color: $home-ink;
+  display: flex; align-items: baseline; gap: .8em; flex-wrap: wrap;
+  scroll-margin-top: 1.5em;
+  span { font-family: $monospace; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: $home-accent;
+    border: 1.5px solid $home-accent; border-radius: 999px; padding: .25em .7em; background: rgba(255,255,255,.9); }
 }
 .theme {
   --thread-accent: #{$home-accent};
@@ -321,6 +354,9 @@ a.kw:hover { border-bottom-color: currentColor; }
   &--leaf     { --thread-accent: #{$kw-leaf}; }
   &--marigold { --thread-accent: #{$kw-marigold}; }
   &--lake     { --thread-accent: #{$kw-lake}; }
+  &--rose     { --thread-accent: #{$kw-rose}; }
+  &--iris     { --thread-accent: #{$kw-iris}; }
+  &--clay     { --thread-accent: #{$kw-clay}; }
   .eyebrow { color: var(--thread-accent); }
   .block__title { margin-bottom: .8em; }
   &__body {

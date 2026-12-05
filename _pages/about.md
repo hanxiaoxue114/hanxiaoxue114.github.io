@@ -12,7 +12,7 @@ redirect_from:
   <div class="hero__text">
     <p class="eyebrow">Hi, I'm</p>
     <h1 class="hero__name">Sandy X. Han <span class="hero__cn">韩晓雪</span></h1>
-    <p class="hero__tagline">Scientist @ Amazon Web Services<br>I build <strong>trustworthy</strong> AI with <a class="kw kw--leaf" href="/research/#verifiability">verifiability</a>, <a class="kw kw--marigold" href="/research/#interpretability">interpretability</a> and <a class="kw kw--lake" href="/research/#generalizability">generalizability</a>.</p>
+    <p class="hero__tagline">Scientist @ Amazon Web Services<br>I study how we <a class="kw kw--clay" href="/research/#applications">use</a> and <a class="kw kw--leaf" href="/research/#trust">trust</a> AI.</p>
     <div class="hero__actions">
       <a class="btn-pill btn-pill--solid" href="/research/">Explore research ↗</a>
       <a class="btn-pill" href="/publications/">All publications →</a>
@@ -22,11 +22,6 @@ redirect_from:
       <li>LLM Post-Training &amp; Agents</li>
       <li>Reliable &amp; Verifiable AI</li>
       <li>Graph Learning</li>
-    </ul>
-    <ul class="hero__links">
-      <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> New York, NY</li>
-      <li><a href="https://scholar.google.com/citations?hl=en&user=xppEQs4AAAAJ"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a></li>
-      <li><a href="https://github.com/hanxiaoxue114"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
     </ul>
   </div>
   <div class="hero__photo">
@@ -56,7 +51,7 @@ redirect_from:
 
 <section class="block" id="research">
   <p class="eyebrow">What I work on</p>
-  <h2 class="block__title">What makes an AI system trustworthy?</h2>
+  <h2 class="block__title">How can we trust AI?</h2>
   <div class="threads">
     <a class="thread thread--leaf" href="/research/#verifiability">
       <span class="thread__num">01</span>
@@ -77,6 +72,31 @@ redirect_from:
       <h3>Generalizability</h3>
       <p class="thread__q">Does it still work when the data, the domain, or the task shifts?</p>
       <p>Out-of-distribution and continual learning on graphs, domain generalization in clinical data, and cross-domain scientific forecasting.</p>
+      <span class="thread__more">Read more →</span>
+    </a>
+  </div>
+
+  <h2 class="block__title block__title--second">What AI can do</h2>
+  <div class="threads">
+    <a class="thread thread--rose" href="/research/#healthcare">
+      <span class="thread__num">04</span>
+      <h3>Healthcare</h3>
+      <p class="thread__q">Predictions a clinician can read, question, and act on.</p>
+      <p>Interpretable risk prediction from electronic health records, domain generalization across patient populations, and neural-network-guided first-aid robotics.</p>
+      <span class="thread__more">Read more →</span>
+    </a>
+    <a class="thread thread--iris" href="/research/#social-science">
+      <span class="thread__num">05</span>
+      <h3>Social Science</h3>
+      <p class="thread__q">Forecasting how societies and economies move.</p>
+      <p>Societal event prediction with text-enhanced temporal graphs, and inflation forecasting when the set of useful indicators keeps changing.</p>
+      <span class="thread__more">Read more →</span>
+    </a>
+    <a class="thread thread--clay" href="/research/#science">
+      <span class="thread__num">06</span>
+      <h3>Science</h3>
+      <p class="thread__q">Models for physical systems that are spatial, temporal, and relational at once.</p>
+      <p>Multi-reservoir inflow forecasting with adaptive spatiotemporal graphs, transfer across hydrological regimes, and hybrid CNN–GNN models for porous media.</p>
       <span class="thread__more">Read more →</span>
     </a>
   </div>
