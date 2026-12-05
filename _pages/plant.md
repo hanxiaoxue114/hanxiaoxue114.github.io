@@ -20,8 +20,10 @@ author_profile: false
       </g></g>
     </svg>
   </summary>
-  <div class="plant-grid" id="plant-grid"></div>
-  <p class="plant-note" id="plant-status" aria-live="polite"></p>
+  <div class="plant-panel">
+    <div class="plant-grid" id="plant-grid"></div>
+    <p class="plant-note" id="plant-status" aria-live="polite"></p>
+  </div>
 </details>
 
 <div class="garden-field" aria-hidden="true"></div>

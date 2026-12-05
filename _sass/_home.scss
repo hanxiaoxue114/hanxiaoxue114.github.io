@@ -455,6 +455,8 @@ a.kw:hover { border-bottom-color: currentColor; }
   summary:hover &__shovel { transform: rotate(-8deg); }
   &[open] &__shovel { transform: rotate(-14deg) translateY(-3px); }
 }
+/* the open picker sits on a frosted card like the other sections, so the furrows show through softly */
+.plant-panel { background: rgba(255,255,255,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); border-radius: 18px; padding: .8em 1em .9em; margin-top: .3em; max-width: 760px; }
 .plant-grid { display: flex; flex-wrap: wrap; gap: .2em .4em; padding: .2em 0 0 .3em; max-width: 760px; }
 .plant-btn {
   font: inherit; font-size: .74rem; color: $home-muted; background: transparent; border: 0; border-radius: 12px;
