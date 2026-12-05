@@ -173,7 +173,18 @@
     book:       { name: 'Book',     live: true, svg: svg('#7d5ba6',
                   '<path d="M8,20 h14 q2,0 2,2 v28 q-2,-2 -4,-2 h-12 Z M40,20 h-14 q-2,0 -2,2 v28 q2,-2 4,-2 h12 Z" fill="#fff8ee"/>' +
                   '<path d="M12,27 h8 M12,32 h8 M12,37 h6 M28,27 h8 M28,32 h8 M28,37 h6" stroke="#c9c9c9" stroke-width="1.2"/>' +
-                  '<g class="a-flap a-flap--r"><path d="M26,22 q6,-2 12,2 v24 q-6,-2 -12,0 Z" fill="#fff"/></g>') }
+                  '<g class="a-flap a-flap--r"><path d="M26,22 q6,-2 12,2 v24 q-6,-2 -12,0 Z" fill="#fff"/></g>') },
+    accepted:   { name: 'Accepted',   live: true, svg: svg('#4f7a45',
+                  '<g class="a-twinkle"><g transform="rotate(-10 24 36)"><rect x="2" y="27" width="44" height="18" rx="3" stroke-width="1.6"/>' + '<text x="24" y="41" text-anchor="middle" font-family="Caveat, cursive" font-size="15" font-weight="700" fill="#4f7a45" stroke="none">Accepted</text>' + '</g></g>') },
+    yyds:       { name: 'yyds',       live: true, svg: svg('#b7566b', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="24" font-weight="700" fill="#b7566b" stroke="none">yyds</text>' + '</g>') },
+    goat:       { name: 'GOAT',       live: true, svg: svg('#b8862b', '<g class="a-twinkle">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="22" font-weight="700" fill="#b8862b" stroke="none">GOAT</text>' + '</g>') },
+    lol:        { name: 'LOL',        live: true, svg: svg('#2f7f8a', '<g class="a-bob">' + '<text x="24" y="47" text-anchor="middle" font-family="Caveat, cursive" font-size="26" font-weight="700" fill="#2f7f8a" stroke="none">LOL</text>' + '</g>') },
+    pig:        { name: 'Piggy',      live: true, svg: svg('#e9a6b8',
+                  '<g class="a-tail"><path d="M9,34 q-5,-3 -2,-6 q3,-2 1,2" stroke-width="1.6"/></g>' +
+                  '<path d="M13,27 l-2,-8 l8,3 M35,27 l2,-8 l-8,3" fill="#fbe3e8"/><ellipse cx="24" cy="36" rx="15" ry="12" fill="#fbe3e8"/>' +
+                  '<g class="a-eyes"><path d="M18,32 l.1,.1 M30,32 l.1,.1" stroke="#222" stroke-width="2"/></g>' +
+                  '<ellipse cx="24" cy="39" rx="5.5" ry="3.8" fill="#f6b8c6"/><path d="M22,39 l.1,.1 M26,39 l.1,.1" stroke="#b7566b" stroke-width="1.8"/>' +
+                  '<path d="M17,47 v3 M22,48 v2 M26,48 v2 M31,47 v3" stroke-width="2"/>') }
   };
 
   // ---- where things may sit: on the background's furrow lines ----
