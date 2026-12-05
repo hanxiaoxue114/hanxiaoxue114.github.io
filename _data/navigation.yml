@@ -26,5 +26,8 @@ main:
   - title: "Publications"
     url: /publications/
 
+  - title: "Plant something"
+    url: /plant/
+
   # - title: "Guide"
   #   url: /markdown/

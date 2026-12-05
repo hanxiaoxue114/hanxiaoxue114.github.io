@@ -16,6 +16,7 @@ layout: compress
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
+    <div id="garden-plots" class="garden-plots" aria-hidden="true"></div>
     {{ content }}
 
     <div class="page__footer">
@@ -26,6 +27,9 @@ layout: compress
     </div>
 
     {% include scripts.html %}
+    <script>window.GARDEN_BACKEND = { url: "{{ site.garden.supabase_url }}", key: "{{ site.garden.supabase_key }}" };</script>
+    <script src="{{ base_path }}/assets/js/garden-furrows.js"></script>
+    <script src="{{ base_path }}/assets/js/garden.js" defer></script>
 
   </body>
 </html>

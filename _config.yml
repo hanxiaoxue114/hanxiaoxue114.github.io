@@ -16,6 +16,12 @@ url                      : https://hanxiaoxue114.github.io # the base hostname &
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "hanxiaoxue114/hanxiaoxue114.github.io"
 
+# Shared garden for /plant/ (see tools/garden-supabase.sql). Leave empty to keep
+# plantings in each visitor's own browser.
+garden:
+  supabase_url     : "https://ghfbbwjshjbgskgvbinp.supabase.co"
+  supabase_key     : "sb_publishable_3xbkgkp7BkXllWhbAs6Xyw_cNUDffiT"   # public (anon / publishable) key, safe to publish
+
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html

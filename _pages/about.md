@@ -103,15 +103,6 @@ redirect_from:
 </section>
 
 <section class="block">
-  <p class="eyebrow">Selected work</p>
-  <h2 class="block__title">Research in focus</h2>
-  <div class="papers">
-    {% for group in site.data.pubs %}{% for pub in group.items %}{% if pub.title contains "No Black Boxes" or pub.title contains "DeCaf" or pub.title contains "Topology-aware" or pub.title contains "Text-enhanced" %}{% include pub-card.html pub=pub %}{% endif %}{% endfor %}{% endfor %}
-  </div>
-  <p class="more"><a href="/publications/">View all publications →</a></p>
-</section>
-
-<section class="block">
   <p class="eyebrow">Along the way</p>
   <h2 class="block__title">News &amp; Updates</h2>
   <ul class="news">

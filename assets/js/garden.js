@@ -1,0 +1,156 @@
+/* Garden plots: visitors "plant" things on /plant/; each one sits on one of the
+   background's furrow lines (geometry in garden-furrows.js) at a random spot and
+   shows up on every page. With a Supabase table configured (_config.yml `garden:`)
+   the garden is shared by every visitor; otherwise it lives in this browser only. */
+(function () {
+  // same soft palette as the background tile (tools/gen_field_bg.py)
+  var LEAF = '#5f8f5a', LEAF_F = '#e3efdf', MID = '#8fb886', MID_F = '#d4e6cf';
+  function svg(stroke, body) {
+    return '<svg viewBox="0 0 48 52" aria-hidden="true"><g fill="none" stroke="' + stroke + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + body + '</g></svg>';
+  }
+  function raw(body) { return '<svg viewBox="0 0 48 52" aria-hidden="true"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + body + '</g></svg>'; }
+  var leaves = function (d) { return '<path d="' + d + '" stroke="' + LEAF + '" fill="' + LEAF_F + '"/>'; };
+
+  var ITEMS = {
+    // the plants that used to be drawn into the background, same strokes and colours
+    grass:      { name: 'Grass', svg: raw('<path stroke="#bcd3b4" d="M24.0,50.0 Q23.0,42.3 17.3,39.1 M24.0,50.0 Q23.9,42.7 23.1,37.9 M24.0,50.0 Q24.6,41.1 28.3,35.8"/>') },
+    sprout:     { name: 'Sprout', svg: raw('<path stroke="#8fb886" fill="#e3efdf" d="M24.0,50.0 Q22.0,40.0 22.2,30.0 M22.2,30.0 Q18.2,20.2 10.5,24.1 Q15.2,31.0 22.2,30.0 M22.2,30.0 Q26.2,21.9 32.0,25.1 Q29.2,31.0 22.2,30.0"/>') },
+    fern:       { name: 'Fern', svg: raw('<path stroke="#5f8f5a" d="M24.0,50.0 Q24.7,43.2 26.7,36.5 Q30.0,29.8 34.7,23.0 M25.0,41.9 Q19.3,37.9 13.6,40.8 M25.0,41.9 Q30.6,37.9 36.3,40.8 M26.5,37.0 Q21.7,33.7 17.0,36.1 M26.5,37.0 Q31.2,33.7 35.9,36.1 M28.7,32.2 Q24.9,29.5 21.1,31.4 M28.7,32.2 Q32.4,29.5 36.2,31.4 M31.6,27.3 Q28.7,25.3 25.9,26.8 M31.6,27.3 Q34.4,25.3 37.2,26.8"/>') },
+    clover:     { name: 'Clover', svg: raw('<path stroke="#8fb886" fill="#d4e6cf" d="M24.0,50.0 Q25.0,43.0 24.0,37.4 M24.0,33.2 Q18.5,25.5 23.1,24.4 Q27.8,24.5 24.0,33.2 M24.0,33.2 Q33.5,33.5 31.5,37.8 Q28.6,41.5 24.0,33.2 M24.0,33.2 Q20.7,42.1 17.3,38.9 Q14.6,34.9 24.0,33.2"/>') },
+    wheat:      { name: 'Wheat', svg: raw('<path stroke="#aeb27a" d="M24.0,50.0 Q24.3,35.1 25.1,23.0 M24.6,35.1 l-2.2,-1.6 M24.6,35.1 l2.2,-1.6 M24.7,32.2 l-2.2,-1.6 M24.7,32.2 l2.2,-1.6 M24.8,29.2 l-2.2,-1.6 M24.8,29.2 l2.2,-1.6 M24.9,26.2 l-2.2,-1.6 M24.9,26.2 l2.2,-1.6 M25.0,23.3 l-2.2,-1.6 M25.0,23.3 l2.2,-1.6"/>') },
+    flower:     { name: 'Flower', variants: [raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#e9a6b8" fill="#f9e1e7" d="M26.0,26.4 Q31.0,31.6 31.4,26.9 Z M24.5,27.9 Q22.2,34.8 26.6,33.0 Z M22.3,27.1 Q15.1,27.2 18.2,30.8 Z M22.2,25.2 Q18.1,19.2 16.9,23.7 Z M24.7,24.1 Q30.5,19.8 25.9,18.7 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#f1c45e" fill="#fbefcb" d="M25.9,25.6 Q32.8,28.0 31.1,23.6 Z M24.9,27.8 Q24.0,35.0 27.9,32.4 Z M22.3,27.1 Q15.1,27.3 18.3,30.8 Z M22.2,25.1 Q18.4,19.0 16.9,23.5 Z M24.5,24.1 Q30.0,19.3 25.3,18.6 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#b8c4ea" fill="#e9edf8" d="M26.0,26.0 Q32.0,30.1 31.5,25.4 Z M24.6,27.9 Q22.5,34.9 26.8,33.0 Z M22.3,27.1 Q15.1,27.3 18.3,30.8 Z M22.5,24.7 Q20.5,17.7 17.9,21.6 Z M24.2,24.0 Q28.8,18.4 24.1,18.5 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>'), raw('<path stroke="#8fb886" d="M24.0,50.0 Q26.0,40.0 24.0,32.0"/><path stroke="#f0a37a" fill="#fbe3d6" d="M26.0,26.1 Q32.0,30.2 31.5,25.5 Z M24.9,27.8 Q24.2,35.0 28.0,32.3 Z M22.6,27.5 Q15.6,29.3 19.5,32.0 Z M22.5,24.7 Q20.6,17.7 18.0,21.6 Z M24.7,24.1 Q30.4,19.7 25.8,18.7 Z"/><circle cx="24.0" cy="26.0" r="2.2" fill="#f3cf62" stroke="#d9ac3c"/>')] },
+    potato:     { name: 'Potato',     svg: svg('#b89a7a', '<path d="M12,44 C8,36 12,28 22,27 C32,26 40,32 38,42 C36,50 16,52 12,44 Z" fill="#f1e4d0"/><path d="M18,35 l1.5,1.5 M28,32 l1.5,1.5 M30,42 l1.5,1.5 M20,44 l1.5,1.5" stroke-width="2"/>') },
+    carrot:     { name: 'Carrot',     svg: svg('#d98a5a', '<path d="M24,24 Q18,22 12,14 M24,24 Q24,16 24,10 M24,24 Q30,20 35,13" stroke="' + LEAF + '"/><path d="M15,26 Q24,22 33,26 L25,50 Z" fill="#fbe3d6"/><path d="M18,32 h10 M20,39 h7 M22,45 h3" stroke-width="1.2"/>') },
+    tomato:     { name: 'Tomato',     svg: svg('#d9766a', '<path d="M24,20 v6" stroke="' + LEAF + '"/><path d="M24,24 l-7,-4 M24,24 l7,-4 M24,24 l-3,-7 M24,24 l3,-7" stroke="' + LEAF + '"/><ellipse cx="24" cy="38" rx="13" ry="12" fill="#f9d6cf"/>') },
+    pumpkin:    { name: 'Pumpkin',    svg: svg('#d9904a', '<path d="M24,24 q-1,-6 4,-9" stroke="#b89a7a" stroke-width="2.4"/><path d="M10,40 C10,28 16,24 24,24 C32,24 38,28 38,40 C38,47 32,50 24,50 C16,50 10,47 10,40 Z" fill="#fbe3c0"/><path d="M18,25 Q14,38 18,49 M30,25 Q34,38 30,49" stroke-width="1.2"/>') },
+    corn:       { name: 'Corn',       svg: svg('#d9ac3c', '<path d="M17,32 Q12,42 15,50 M31,32 Q36,42 33,50" stroke="' + LEAF + '"/><path d="M18,48 C14,30 18,16 24,10 C30,16 34,30 30,48 Z" fill="#fbefcb"/><path d="M24,14 V46 M20,22 Q24,24 28,22 M19,30 Q24,32 29,30 M19,38 Q24,40 29,38" stroke-width="1.1"/>' + leaves('M18,48 Q10,40 12,26 Q16,36 18,48 Z M30,48 Q38,40 36,26 Q32,36 30,48 Z')) },
+    radish:     { name: 'Radish',     svg: svg('#d48aa0', '<path d="M24,26 Q18,18 10,18 M24,26 Q24,16 22,10 M24,26 Q30,18 38,18" stroke="' + LEAF + '"/><path d="M13,36 C13,28 18,26 24,26 C30,26 35,28 35,36 C35,43 29,46 24,51 C19,46 13,43 13,36 Z" fill="#f9e1e7"/>') },
+    strawberry: { name: 'Strawberry', svg: svg('#d9766a', '<path d="M24,22 l-8,-5 M24,22 l8,-5 M24,22 l-2,-9 M24,22 l2,-9 M24,22 l-8,2 M24,22 l8,2" stroke="' + LEAF + '"/><path d="M12,32 C12,24 18,22 24,22 C30,22 36,24 36,32 C36,41 28,48 24,50 C20,48 12,41 12,32 Z" fill="#f9d6cf"/><path d="M19,32 l.1,.1 M29,32 l.1,.1 M24,39 l.1,.1 M18,41 l.1,.1 M30,41 l.1,.1" stroke-width="2.4"/>') },
+    eggplant:   { name: 'Eggplant',   svg: svg('#8a6bb0', '<path d="M30,14 q6,-2 8,2" stroke="' + LEAF + '" stroke-width="2.2"/><path d="M26,16 l-6,4 M26,16 l8,4 M26,16 l1,6" stroke="' + LEAF + '"/><path d="M28,20 C36,24 34,36 28,44 C22,51 10,49 10,40 C10,32 18,30 20,26 C22,22 24,18 28,20 Z" fill="#e9e0f5"/>') },
+    watermelon: { name: 'Watermelon', svg: svg(LEAF, '<path d="M8,32 q6,-10 14,-6 M12,24 q-4,-6 2,-10"/><ellipse cx="26" cy="40" rx="16" ry="11" fill="' + MID_F + '"/><path d="M14,33 Q20,42 14,47 M22,30 Q28,40 22,50 M30,30 Q36,40 30,50 M38,33 Q42,40 38,47" stroke-width="2.2"/>') },
+    sunflower:  { name: 'Sunflower',  svg: svg('#d9ac3c', '<path d="M24,30 V50" stroke="' + LEAF + '" stroke-width="2"/>' + leaves('M24,43 q-8,-2 -10,-8 q8,0 10,8 Z M24,47 q8,-2 10,-8 q-8,0 -10,8 Z') + '<g fill="#fbefcb"><ellipse cx="24" cy="9" rx="3" ry="6"/><ellipse cx="24" cy="31" rx="3" ry="6"/><ellipse cx="13" cy="20" rx="6" ry="3"/><ellipse cx="35" cy="20" rx="6" ry="3"/><ellipse cx="16.2" cy="12.2" rx="3" ry="6" transform="rotate(-45 16.2 12.2)"/><ellipse cx="31.8" cy="27.8" rx="3" ry="6" transform="rotate(-45 31.8 27.8)"/><ellipse cx="31.8" cy="12.2" rx="3" ry="6" transform="rotate(45 31.8 12.2)"/><ellipse cx="16.2" cy="27.8" rx="3" ry="6" transform="rotate(45 16.2 27.8)"/></g><circle cx="24" cy="20" r="6.5" fill="#e8d4b0" stroke="#b89a7a"/>') },
+    cactus:     { name: 'Cactus',     svg: svg(LEAF, '<path d="M18,50 V24 a6,6 0 0 1 12,0 V50 Z" fill="' + MID_F + '"/><path d="M18,36 H12 V24 a3,3 0 0 1 6,0 V32 M30,32 H36 V20 a3,3 0 0 0 -6,0 V28" fill="' + MID_F + '"/><path d="M24,26 V46 M14,28 V33 M34,24 V29" stroke-width="1.2" stroke-dasharray="1 3"/><path d="M22,16 q2,-6 4,0 q-2,-3 -4,0" stroke="#e9a6b8" fill="#f9e1e7"/>') },
+    mushroom:   { name: 'Toadstool',  svg: svg('#c98a7a', '<path d="M19,50 Q18,38 20,32 H28 Q30,38 29,50 Z" stroke="#b89a7a" fill="#f6f0e4"/><path d="M8,32 Q24,8 40,32 Q24,36 8,32 Z" fill="#f3dcd2"/><circle cx="18" cy="24" r="2.2" fill="#fff" stroke="none"/><circle cx="27" cy="18" r="2.6" fill="#fff" stroke="none"/><circle cx="33" cy="27" r="1.8" fill="#fff" stroke="none"/>') },
+    seedling:   { name: 'Seedling',   svg: svg(LEAF, '<path d="M24,50 Q23,36 24,26" stroke-width="2"/>' + leaves('M24,30 Q12,30 10,18 Q22,18 24,30 Z M24,27 Q36,27 38,15 Q26,15 24,27 Z')) },
+    // the animals and the robot fidget in place (tail, ears, eyes, antenna light...)
+    cat:        { name: 'Cat', live: true, svg: svg('#9a9087',
+                  '<g class="a-tail"><path d="M34,42 Q46,38 43,27" stroke-width="2.2"/></g>' +
+                  '<g class="a-ear"><path d="M14,24 L13,12 L21,19" fill="#f6f2ec"/></g><g class="a-ear a-ear--r"><path d="M34,24 L35,12 L27,19" fill="#f6f2ec"/></g>' +
+                  '<path d="M24,20 C32,20 36,26 34,36 C33,42 30,48 24,49 C18,48 15,42 14,36 C12,26 16,20 24,20 Z" fill="#f6f2ec"/>' +
+                  '<g class="a-eyes"><path d="M19,29 l.1,.1 M29,29 l.1,.1" stroke-width="2.6"/></g>' +
+                  '<path d="M22,34 q2,1.5 4,0 M24,35 v2 M10,32 l7,1 M10,36 l7,0 M38,32 l-7,1 M38,36 l-7,0" stroke-width="1.1"/>') },
+    dog:        { name: 'Dog', live: true, svg: svg('#b89a7a',
+                  '<g class="a-wag"><path d="M36,44 Q46,40 42,32" stroke-width="2.2"/></g>' +
+                  '<g class="a-flop"><path d="M12,20 Q6,22 8,32 Q12,32 14,26" fill="#e8d4b0"/></g><g class="a-flop a-flop--r"><path d="M36,20 Q42,22 40,32 Q36,32 34,26" fill="#e8d4b0"/></g>' +
+                  '<path d="M24,18 C32,18 36,24 34,34 C33,42 30,48 24,49 C18,48 15,42 14,34 C12,24 16,18 24,18 Z" fill="#f1e4d0"/>' +
+                  '<g class="a-eyes"><path d="M19,28 l.1,.1 M29,28 l.1,.1" stroke-width="2.6"/></g>' +
+                  '<ellipse cx="24" cy="36" rx="3" ry="2.2" fill="#b89a7a"/><path d="M24,38 v3 M21,42 q3,2 6,0" stroke-width="1.1"/>' +
+                  '<g class="a-tongue"><path d="M26,43 q3,1 4,4" stroke="#e9a6b8" stroke-width="2"/></g>') },
+    robot:      { name: 'Robot', live: true, svg: svg('#8a9bb0',
+                  '<g class="a-head"><path d="M24,12 V6" stroke-width="2"/><circle class="a-light" cx="24" cy="5" r="2" fill="#f9d6cf" stroke="#d9766a"/>' +
+                  '<rect x="12" y="12" width="24" height="17" rx="4" fill="#e9eef5"/><rect x="16" y="17" width="6" height="6" rx="1.5" fill="#fff"/><rect x="26" y="17" width="6" height="6" rx="1.5" fill="#fff"/>' +
+                  '<g class="a-eyes"><circle cx="19" cy="20" r="1.4" fill="#8a9bb0" stroke="none"/><circle cx="29" cy="20" r="1.4" fill="#8a9bb0" stroke="none"/></g><path d="M18,26 h12" stroke-width="1.4"/></g>' +
+                  '<rect x="14" y="31" width="20" height="19" rx="3" fill="#dde4ed"/>' +
+                  '<g class="a-arm"><path d="M14,36 h-6" stroke-width="2.6"/></g><g class="a-arm a-arm--r"><path d="M34,36 h6" stroke-width="2.6"/></g>' +
+                  '<circle class="a-light a-light--slow" cx="24" cy="39" r="2.2" fill="' + MID_F + '" stroke="' + MID + '"/><path d="M20,45 h8" stroke-width="1.1"/>') }
+  };
+
+  // ---- where things may sit: on the background's furrow lines ----
+  // x is stored relative to the 1000px tile (the background repeats every tile), so a
+  // planting lands on the same furrow on any screen; y is absolute page height.
+  var F = window.GARDEN_FURROWS || { w: 1000, h: 800, rows: [[400, 0, 0, 0]] };
+  function furrowY(row, tx) { return row[0] + row[2] * Math.sin(2 * Math.PI * tx / F.w + row[1]) + row[3] * Math.sin(2 * Math.PI * tx / F.w * 3 + row[1] * 1.7); }
+  function randomSpot() {
+    var docH = Math.min(pageHeight(), 3200);
+    var tx = Math.round(20 + Math.random() * (F.w - 40));
+    for (var tries = 0; tries < 20; tries++) {
+      var band = Math.floor(Math.random() * Math.max(1, Math.ceil(docH / F.h)));
+      var row = F.rows[Math.floor(Math.random() * F.rows.length)];
+      var y = band * F.h + furrowY(row, tx);
+      if (y > 140 && y < docH - 20) return { x: tx, y: Math.round(y * 10) / 10 };
+    }
+    return { x: tx, y: 200 };
+  }
+  // where to draw a plot on this screen: the same tile x in whichever repeat of the
+  // tile fits (stable per plot); on a screen narrower than the tile, slide it along
+  // the same furrow to a visible x and recompute y from the furrow curve.
+  function place(p) {
+    var w = document.documentElement.clientWidth, n = Math.ceil(w / F.w);
+    var start = Math.abs(p.t || 0) % Math.max(1, n);
+    for (var i = 0; i < n; i++) { var x = ((start + i) % n) * F.w + p.x; if (x > 16 && x < w - 16) return { x: x, y: p.y }; }
+    var band = Math.floor(p.y / F.h), yl = p.y - band * F.h, best = F.rows[0], err = 1e9;
+    F.rows.forEach(function (r) { var e = Math.abs(furrowY(r, p.x) - yl); if (e < err) { err = e; best = r; } });
+    var tx = 16 + ((p.x + (p.t || 0)) % Math.max(32, w - 32));
+    return { x: tx, y: Math.round((band * F.h + furrowY(best, tx)) * 10) / 10 };
+  }
+
+  // ---- storage: a shared table (Supabase REST) when configured, else this browser only ----
+  var B = window.GARDEN_BACKEND && window.GARDEN_BACKEND.url && window.GARDEN_BACKEND.key ? window.GARDEN_BACKEND : null;
+  var KEY = 'garden.plots.v3', LIMIT = 400;
+  function hdrs(extra) { var h = { apikey: B.key, Authorization: 'Bearer ' + B.key, 'Content-Type': 'application/json' }; for (var k in extra) h[k] = extra[k]; return h; }
+  var cache = null;
+  function loadLocal() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function saveLocal(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function load() { return cache || (cache = loadLocal()); }
+  function fetchShared() {
+    return fetch(B.url + '/rest/v1/plots?select=item,x,y,v,t&order=t.desc&limit=' + LIMIT, { headers: hdrs() })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rows) { cache = rows.reverse(); return cache; });
+  }
+  function persist(p) {
+    var list = load(); list.push(p); if (list.length > LIMIT) list.shift(); cache = list;
+    if (B) return fetch(B.url + '/rest/v1/plots', { method: 'POST', headers: hdrs({ Prefer: 'return=minimal' }), body: JSON.stringify({ item: p.item, x: p.x, y: p.y, v: p.v || 0, t: p.t }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); });
+    saveLocal(list); return Promise.resolve();
+  }
+
+  var layer;
+  function ensureLayer() {
+    if (layer) return layer;
+    layer = document.getElementById('garden-plots');
+    if (!layer) { layer = document.createElement('div'); layer.id = 'garden-plots'; layer.className = 'garden-plots'; document.body.insertBefore(layer, document.body.firstChild); }
+    return layer;
+  }
+  // page height measured with the layer collapsed, so plots never stretch the page themselves
+  function pageHeight() { var l = ensureLayer(); l.style.height = '0px'; var h = Math.max(document.documentElement.scrollHeight, window.innerHeight); l.style.height = h + 'px'; return h; }
+  function fitLayer() { pageHeight(); }
+  function el(p, fresh) {
+    var it = ITEMS[p.item] || ITEMS.seedling;
+    var art = it.variants ? it.variants[(p.v || 0) % it.variants.length] : it.svg;
+    var d = document.createElement('div');
+    d.className = 'plot' + (fresh ? ' plot--fresh' : '') + (it.live ? ' plot--live' : '');
+    var at = place(p);
+    d.style.left = at.x + 'px'; d.style.top = at.y + 'px';
+    d.title = it.name;
+    if (it.live) {  // each creature has its own rhythm
+      var seed = (p.t || 0) % 997 / 997;
+      d.style.setProperty('--pace', (0.8 + seed * 0.6).toFixed(2));
+      d.style.setProperty('--phase', (-seed * 5).toFixed(2) + 's');
+      if (seed > 0.5) d.classList.add('plot--flip');
+    }
+    d.innerHTML = art;
+    return d;
+  }
+  function render() {
+    var l = ensureLayer(); l.innerHTML = '';
+    load().forEach(function (p) { l.appendChild(el(p, false)); });
+    fitLayer();
+  }
+  function plant(item) {
+    if (!ITEMS[item]) return null;
+    var s = randomSpot();
+    var p = { item: item, x: s.x, y: s.y, t: Date.now() };
+    if (ITEMS[item].variants) p.v = Math.floor(Math.random() * ITEMS[item].variants.length);
+    var node = el(p, true); ensureLayer().appendChild(node);
+    node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    p.saved = persist(p).then(function () { return true; }, function () { return false; });
+    return p;
+  }
+  function clear() { if (B) return; cache = []; saveLocal([]); render(); }
+  function refresh() { return B ? fetchShared().then(render, function () { cache = []; render(); }) : Promise.resolve(render()); }
+
+  window.Garden = { items: ITEMS, plant: plant, clear: clear, refresh: refresh, shared: !!B, count: function () { return load().length; }, render: render };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { refresh(); }); else refresh();
+  window.addEventListener('load', fitLayer);
+  window.addEventListener('resize', function () { fitLayer(); render(); });
+})();

@@ -1,7 +1,9 @@
-# Seamless hand-drawn "field / garden" background: loose wavy furrow lines
-# broken into strokes, sprouts & grass sitting on them, a few pebbles.
+# Seamless hand-drawn "field / garden" background: continuous wavy furrow lines.
+# With "bare" (what the site uses) nothing grows on them: visitors plant things on /plant/.
+# Without it, sprouts, grass, flowers and mushrooms are scattered along the lines.
 import sys, math, random
 out=sys.argv[1]; color=sys.argv[2] if len(sys.argv)>2 else '#c8c8c8'; seed=int(sys.argv[3]) if len(sys.argv)>3 else 4
+bare='bare' in sys.argv[4:]   # bare: furrow lines only; everything growing comes from visitors (/plant/)
 random.seed(seed); W,H=1000,800
 P=lambda x,y:f"{x:.1f},{y:.1f}"
 # layers: furrows stay in the base line colour; plants/flowers get soft garden colours
@@ -14,24 +16,24 @@ def furrow_y(base,x,ph,a1,a2):
 rows=[]; y=random.uniform(20,60)
 while y<H-20:
     rows.append(y); y+=random.uniform(55,105)
-deco_spots=[]
+deco_spots=[]; furrows=[]
 for base in rows:
     ph=random.uniform(0,6.3); a1=random.uniform(8,22); a2=random.uniform(2,6)
-    x=random.uniform(-40,0)
-    while x<W:
-        L=random.uniform(60,220); gap=random.uniform(12,60)
-        xs=[x+L*i/12 for i in range(13)]
-        pts=[(xx, furrow_y(base,xx,ph,a1,a2)+random.uniform(-1.2,1.2)) for xx in xs]
-        s=f"M{P(*pts[0])}"
-        for i in range(1,len(pts)-1,2): s+=f" Q{P(*pts[i])} {P(*pts[i+1])}"
-        d.append(s)
-        if random.random()<0.25:  # loose second pass on part of the stroke
-            k=random.randint(0,6); q=[(px+random.uniform(-1,1),py+2.5) for px,py in pts[k:k+5]]
-            if len(q)>=3: d.append(f"M{P(*q[0])} Q{P(*q[len(q)//2])} {P(*q[-1])}")
-        # spots for plants on this stroke
-        for xx,yy in pts[2:-2:3]:
-            if random.random()<0.22: deco_spots.append((xx,yy))
-        x+=L+gap
+    furrows.append((base,ph,a1,a2))
+    # one continuous wavy furrow across the whole tile (periodic in x, so it joins seamlessly)
+    xs=[-20+ (W+40)*i/120 for i in range(121)]
+    pts=[(xx, furrow_y(base,xx,ph,a1,a2)+random.uniform(-0.9,0.9)) for xx in xs]
+    s_=f"M{P(*pts[0])}"
+    for i in range(1,len(pts)-1,2): s_+=f" Q{P(*pts[i])} {P(*pts[i+1])}"
+    d.append(s_)
+    # occasional loose second pass over a short stretch, like a pen going back over the line
+    for k in range(0,len(pts)-6,12):
+        if random.random()<0.18:
+            q=[(px+random.uniform(-1,1),py+2.5) for px,py in pts[k:k+5]]
+            d.append(f"M{P(*q[0])} Q{P(*q[len(q)//2])} {P(*q[-1])}")
+    # spots for plants along the furrow
+    for xx,yy in pts[2:-2:3]:
+        if 0<=xx<W and random.random()<0.22 and not bare: deco_spots.append((xx,yy))
 def tuft(x,y,s):
     r=""
     for a in (-0.5,-0.12,0.28):
@@ -104,13 +106,6 @@ for x,y in spots:
     elif r<0.78: wheats.append(wheat(x,y,random.uniform(14,20)))
     elif r<0.85: mushrooms.append(mushroom(x,y,random.uniform(5,7)))
     else:        flowers.append(flower(x,y,random.uniform(5,7)))
-# scattered pebbles & seed dots between rows
-for _ in range(14):
-    x,y=random.uniform(0,W),random.uniform(0,H); r=random.uniform(3,6)
-    q=[(x+r*math.cos(t)*random.uniform(.8,1.2)*1.4,y+r*math.sin(t)*random.uniform(.8,1.2)) for t in [i*math.pi/3 for i in range(6)]]
-    pebbles.append(f"M{P(*q[0])} Q{P(*q[1])} {P(*q[2])} Q{P(*q[3])} {P(*q[4])} Q{P(*q[5])} {P(*q[0])}")
-for _ in range(45):
-    x,y=random.uniform(0,W),random.uniform(0,H); d.append(f"M{P(x,y)} l0.1,0.1")
 GRASS='#bcd3b4'; MID='#8fb886'; LEAF='#e3efdf'; DARK='#5f8f5a'; OLIVE='#aeb27a'; PEBBLE='#d6d2c8'; PEBBLE_FILL='#f1efe9'
 tile =f'<path stroke="{color}" d="{" ".join(d)}"/>'
 tile+=f'<path stroke="{GRASS}" d="{" ".join(grass)}"/>'
@@ -120,7 +115,6 @@ tile+=f'<path stroke="{MID}" fill="#d4e6cf" d="{" ".join(clovers)}"/>'
 tile+=f'<path stroke="{OLIVE}" d="{" ".join(wheats)}"/>'
 tile+=f'<path stroke="#b89a7a" d="{" ".join(m[0] for m in mushrooms)}"/>'
 tile+=f'<path stroke="#c98a7a" fill="#f3dcd2" d="{" ".join(m[1] for m in mushrooms)}"/>'
-tile+=f'<path stroke="{PEBBLE}" fill="{PEBBLE_FILL}" d="{" ".join(pebbles)}"/>'
 tile+=f'<path stroke="{MID}" d="{" ".join(f[0] for f in flowers)}"/>'
 for stem,petals,(cx,cy,cr),stroke,fill in flowers:
     tile+=f'<path stroke="{stroke}" fill="{fill}" d="{petals}"/><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{cr:.1f}" fill="#f3cf62" stroke="#d9ac3c"/>'
@@ -129,3 +123,9 @@ svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox=
      + "".join(f'<use href="#t" x="{dx}" y="{dy}"/>' for dx,dy in ((-W,0),(0,0),(W,0),(0,-H),(0,H)))
      + '</svg>')
 open(out,'w').write(svg); print(len(svg)//1024,'KB')
+# furrow geometry for assets/js/garden.js, so planted things can sit on the same lines
+import os
+js=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','js','garden-furrows.js')
+rows_js=",".join(f"[{b:.1f},{ph:.3f},{a1:.1f},{a2:.1f}]" for b,ph,a1,a2 in furrows)
+open(js,'w').write(f"/* generated by tools/gen_field_bg.py: tile {W}x{H}; rows = [base, phase, a1, a2];\n   y(x) = base + a1*sin(2*pi*x/W + phase) + a2*sin(2*pi*x/W*3 + phase*1.7) */\nwindow.GARDEN_FURROWS = {{ w: {W}, h: {H}, rows: [{rows_js}] }};\n")
+print('furrows ->', os.path.relpath(js))
