@@ -428,24 +428,25 @@ a.kw:hover { border-bottom-color: currentColor; }
 @keyframes a-light   { from { opacity: 1; } to { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .plot [class^="a-"], .plot [class*=" a-"] { animation: none !important; } }
 
-/* ---- /plant/: a tall open field with one small panel ---- */
-.eyebrow--plant { color: #7a5a2e !important; }
-.garden-panel {
-  background: rgba(255,255,255,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-  border-radius: 18px; padding: 1.6em 1.8em; max-width: 720px; margin: 0 auto;
-  &__title { margin: 0 0 .4em; font-size: 1.7rem; }
-  &__lede { margin: 0 0 1.1em; font-size: .92rem; line-height: 1.6; color: #555; max-width: 40em; }
-  &__status { margin: 1em 0 0; font-size: .85rem; color: $home-muted; display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
-  &__clear { font: inherit; font-size: .8rem; color: #7a5a2e; background: #faf4ea; border: 1px dashed #c9a97c; border-radius: 999px; padding: .3em .9em; cursor: inherit;
-    &:hover { background: #f3e7d2; } }
+/* ---- /plant/: an open field, a handwritten invitation, and a borderless picker ---- */
+.plant-call {
+  max-width: 760px; margin: .5em auto 0;
+  summary { list-style: none; cursor: inherit; display: inline-block; &::-webkit-details-marker { display: none; } }
+  &__art { display: block; overflow: visible; }
+  &__label { font-family: "Caveat", "Comic Sans MS", cursive; font-size: 30px; font-weight: 600; fill: #222; transition: fill .15s; }
+  &__shovel { fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform-origin: 262px 80px; }
+  summary:hover &__label { fill: $home-accent; }
+  summary:hover &__shovel { transform: rotate(-8deg); }
+  &[open] &__shovel { transform: rotate(-14deg) translateY(-3px); }
 }
-.plant-grid { display: flex; flex-wrap: wrap; gap: .5em; }
+.plant-grid { display: flex; flex-wrap: wrap; gap: .2em .4em; padding: .2em 0 0 .3em; max-width: 760px; }
 .plant-btn {
-  font: inherit; font-size: .78rem; color: #46613f; background: #fff; border: 1px dashed #b9c9b3; border-radius: 14px;
-  padding: .4em .6em .3em; display: flex; flex-direction: column; align-items: center; gap: .1em; width: 76px; cursor: inherit;
-  transition: transform .15s, border-color .15s, background .15s;
-  svg { width: 40px; height: 46px; }
-  &:hover { transform: translateY(-2px); border-color: $home-accent; background: #f6faf4; }
-  &:active { transform: scale(.95); }
+  font: inherit; font-size: .74rem; color: $home-muted; background: transparent; border: 0; border-radius: 12px;
+  padding: .35em .3em .25em; display: flex; flex-direction: column; align-items: center; gap: .05em; width: 66px; cursor: inherit;
+  transition: transform .15s, background .15s, color .15s;
+  svg { width: 36px; height: 40px; }
+  &:hover { transform: translateY(-3px); background: rgba(255,255,255,.7); color: $home-ink; }
+  &:active { transform: scale(.92); }
 }
+.plant-note { margin: .4em 0 0 .6em; min-height: 1.4em; font-family: "Caveat", "Comic Sans MS", cursive; font-size: 1.25rem; color: #555; }
 .garden-field { min-height: 150vh; }

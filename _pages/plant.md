@@ -5,13 +5,24 @@ permalink: /plant/
 author_profile: false
 ---
 
-<section class="garden-panel">
-  <p class="eyebrow eyebrow--plant">Not a serious page</p>
-  <h1 class="garden-panel__title">Plant something.</h1>
-  <p class="garden-panel__lede" id="plant-lede">The field starts empty. Pick anything below and it will sprout at a random spot on one of the furrows, and keep growing in the background of every page of this site.</p>
+<details class="plant-call">
+  <summary aria-label="Plant something?">
+    <!-- handwritten invitation + hand-drawn arrow pointing down at the field -->
+    <svg class="plant-call__art" viewBox="0 0 320 110" width="320" height="110" aria-hidden="true">
+      <text class="plant-call__label" x="12" y="40">Plant something?</text>
+      <!-- hand-drawn shovel stuck in the field: D handle, shaft, blade half in the soil -->
+      <g class="plant-call__shovel">
+        <path d="M262,22 q-9,0 -9,8 q0,8 9,8 q9,0 9,-8 q0,-8 -9,-8 Z M258,30 h8" fill="#fff"/>
+        <path d="M262,38 L261,70" stroke-width="2.2"/>
+        <path d="M252,70 q10,-4 20,0 L271,88 q-9,10 -18,0 Z" fill="#dfe6ef"/>
+        <path d="M262,70 v12" stroke-width="1"/>
+        <path d="M238,90 q12,-4 20,-2 M276,88 q10,-2 18,2" stroke="#c9c9c9"/>
+      </g>
+    </svg>
+  </summary>
   <div class="plant-grid" id="plant-grid"></div>
-  <p class="garden-panel__status"><span id="plant-status">Nothing planted yet.</span> <button type="button" class="garden-panel__clear" id="plant-clear">Dig everything up</button></p>
-</section>
+  <p class="plant-note" id="plant-status" aria-live="polite"></p>
+</details>
 
 <div class="garden-field" aria-hidden="true"></div>
 
@@ -19,25 +30,19 @@ author_profile: false
 (function () {
   function ready(fn) { if (window.Garden) fn(); else setTimeout(function () { ready(fn); }, 30); }
   ready(function () {
-    var grid = document.getElementById('plant-grid'), status = document.getElementById('plant-status');
-    var who = Garden.shared ? ', planted by visitors like you' : '';
-    if (Garden.shared) { document.getElementById('plant-clear').remove(); document.getElementById('plant-lede').textContent += ' Everyone who visits sees the same garden.'; }
-    else document.getElementById('plant-lede').textContent += ' (On this device, in this browser.)';
-    function count() { var n = Garden.count(); status.textContent = n ? (n + (n === 1 ? ' thing is' : ' things are') + ' growing in this garden' + who + '.') : 'Nothing planted yet.'; }
+    var grid = document.getElementById('plant-grid'), note = document.getElementById('plant-status');
     Object.keys(Garden.items).forEach(function (key) {
       var it = Garden.items[key];
       var b = document.createElement('button'); b.type = 'button'; b.className = 'plant-btn'; b.dataset.plant = key;
       b.innerHTML = (it.svg || it.variants[0]) + '<span>' + it.name + '</span>';
       b.addEventListener('click', function () {
         var p = Garden.plant(key);
-        status.textContent = 'A ' + it.name.toLowerCase() + ' just sprouted somewhere in the field (' + Garden.count() + ' growing).';
-        p.saved.then(function (ok) { if (!ok) status.textContent = 'Hmm, the garden did not save that ' + it.name.toLowerCase() + '. It is only on your screen for now.'; });
+        note.textContent = 'a ' + it.name.toLowerCase() + ' just sprouted somewhere down there';
+        p.saved.then(function (ok) { if (!ok) note.textContent = 'hmm, that ' + it.name.toLowerCase() + ' did not take root. try again?'; });
       });
       grid.appendChild(b);
     });
-    var clearBtn = document.getElementById('plant-clear');
-    if (clearBtn) clearBtn.addEventListener('click', function () { Garden.clear(); count(); });
-    count(); Garden.refresh().then(count);
+    Garden.refresh();
   });
 })();
 </script>
