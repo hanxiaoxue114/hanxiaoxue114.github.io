@@ -19,12 +19,14 @@ layout: compress
     <div id="garden-plots" class="garden-plots" aria-hidden="true"></div>
     {{ content }}
 
+    {% unless page.hide_footer %}
     <div class="page__footer">
       <footer>
         {% include footer/custom.html %}
         {% include footer.html %}
       </footer>
     </div>
+    {% endunless %}
 
     {% include scripts.html %}
     <script>window.GARDEN_BACKEND = { url: "{{ site.garden.supabase_url }}", key: "{{ site.garden.supabase_key }}" };</script>

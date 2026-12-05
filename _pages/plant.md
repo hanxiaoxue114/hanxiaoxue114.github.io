@@ -3,6 +3,7 @@ layout: home
 title: "Plant something"
 permalink: /plant/
 author_profile: false
+hide_footer: true   # nothing but the field down there
 ---
 
 <details class="plant-call">
