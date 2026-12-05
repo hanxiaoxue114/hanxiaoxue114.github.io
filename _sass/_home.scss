@@ -6,6 +6,9 @@ $home-accent: #4f7a45;      // leafy green
 $home-ink:    #2b2b2b;
 $home-muted:  #6b6b6b;
 $home-line:   #e6e6e6;
+$kw-leaf:     #4f7a45;      // verifiability
+$kw-marigold: #b8862b;      // interpretability
+$kw-lake:     #2f7f8a;      // generalizability
 
 .home {
   max-width: 1040px;
@@ -35,6 +38,13 @@ $home-line:   #e6e6e6;
   }
 }
 
+/* keyword accents: one garden palette (leaf / marigold / lake), also used as links */
+.kw { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .15s; }
+a.kw:hover { border-bottom-color: currentColor; }
+.kw--leaf     { color: $kw-leaf !important; }
+.kw--marigold { color: $kw-marigold !important; }
+.kw--lake     { color: $kw-lake !important; }
+
 /* ---- hero ---- */
 .hero {
   display: flex;
@@ -45,8 +55,11 @@ $home-line:   #e6e6e6;
 
   &__text { flex: 1; }
   &__name { margin: 0 0 .4em; font-size: 2.4rem; line-height: 1.1; }
-  &__cn   { font-size: 1.6rem; font-weight: 500; color: $home-muted; margin-left: .2em; }
-  &__tagline { font-size: 1.05rem; line-height: 1.65; color: #444; max-width: 34em; }
+  &__cn   { font-size: 1.6rem; font-weight: 500; color: $home-muted; margin-left: .2em; white-space: nowrap; display: inline-block; }
+  &__tagline { font-size: 1.05rem; line-height: 1.65; color: #444; max-width: 34em;
+    strong { color: $home-ink; font-weight: 700; }
+    /* keyword accents: one garden palette (leaf / marigold / lake) */
+  }
   &__actions { margin: 1.2em 0 1em; display: flex; gap: .7em; flex-wrap: wrap;
     @media (max-width: 760px) { justify-content: center; } }
   &__links { list-style: none; margin: 1em 0 0; padding: 0; display: flex; gap: 1.4em; font-size: .85rem; color: $home-muted;
@@ -54,7 +67,48 @@ $home-line:   #e6e6e6;
     li { margin: 0; }
     a { color: $home-muted; text-decoration: none; }
     a:hover { color: $home-accent; } }
-  &__photo { flex: 0 0 auto; }
+  &__photo { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; }
+}
+
+/* "How to find me": handwritten label curved along the right edge of the portrait frame,
+   with a hand-drawn arrow, in the same thin #222 ink as the vines. Opens a list below the photo. */
+.hero__photo { position: relative; }
+.findme {
+  margin-top: .4em;
+  width: 230px;
+  font-size: .85rem;
+  summary {
+    list-style: none;
+    position: absolute; left: -40px; top: -40px;
+    width: 360px; height: 370px;
+    pointer-events: none;
+    &::-webkit-details-marker { display: none; }
+  }
+  &__curve { display: block; width: 360px; height: 370px; overflow: visible; }
+  &__hit   { fill: none; stroke: transparent; stroke-width: 34px; pointer-events: stroke; cursor: pointer; }
+  &__label {
+    font-family: "Caveat", "Comic Sans MS", cursive; font-size: 27px; font-weight: 600; letter-spacing: .02em;
+    fill: #222; pointer-events: none; transition: fill .15s;
+  }
+  &__arrow {
+    fill: none; stroke: #222; stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round;
+    pointer-events: none; transform-origin: 272px 294px; transition: transform .25s, stroke .15s;
+  }
+  summary:hover &__label, summary:hover &__arrow { fill: $home-accent; }
+  summary:hover &__arrow { fill: none; stroke: $home-accent; }
+  &[open] &__arrow { transform: rotate(180deg); }
+  &__list {
+    list-style: none; margin: 0; padding: .55em 0 .1em;
+    display: flex; justify-content: center; gap: 1.1em;
+    li { margin: 0; }
+    a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.2em; height: 2.2em; border-radius: 50%;
+      border: 1.5px solid #222; color: #222; font-size: 1rem; text-decoration: none;
+      transition: background .15s, color .15s, border-color .15s;
+      &:hover { background: $home-accent; border-color: $home-accent; color: #fff; }
+    }
+  }
 }
 
 .btn-pill {
@@ -117,20 +171,31 @@ $home-line:   #e6e6e6;
   @media (max-width: 760px) { grid-template-columns: 1fr; }
 }
 .thread {
+  display: block;
   border: 1px solid $home-line;
   border-radius: 14px;
   padding: 1.2em 1.2em 1em;
   background: #fff;
+  color: $home-ink;
+  text-decoration: none;
+  --thread-accent: #{$home-accent};
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+  &:hover { border-color: var(--thread-accent); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.05); }
+  &--leaf     { --thread-accent: #{$kw-leaf}; }
+  &--marigold { --thread-accent: #{$kw-marigold}; }
+  &--lake     { --thread-accent: #{$kw-lake}; }
   &__num {
     display: inline-block;
     font-family: $monospace;
     font-size: .8rem;
-    color: $home-accent;
-    border-bottom: 1.5px solid $home-accent;
+    color: var(--thread-accent);
+    border-bottom: 1.5px solid var(--thread-accent);
     margin-bottom: .6em;
   }
-  h3 { margin: 0 0 .45em; font-size: 1.02rem; }
-  p  { margin: 0; font-size: .86rem; line-height: 1.6; color: #555; }
+  h3 { margin: 0 0 .45em; font-size: 1.08rem; color: var(--thread-accent); }
+  &__q { font-weight: 600; color: $home-ink !important; }
+  p  { margin: 0 0 .5em; font-size: .86rem; line-height: 1.6; color: #555; }
+  &__more { display: inline-block; margin-top: .3em; font-size: .8rem; font-weight: 600; color: var(--thread-accent); }
 }
 
 .papers { display: flex; flex-direction: column; gap: .9em; }
@@ -171,6 +236,7 @@ $home-line:   #e6e6e6;
 .edu {
   list-style: none; margin: 0; padding: 0;
   li { margin: 0 0 .85em; font-size: .88rem; line-height: 1.5; }
+  &__years { color: $home-muted; font-size: .82rem; }
 }
 
 /* ---- publication cards with venue badge ---- */
@@ -186,7 +252,7 @@ $home-line:   #e6e6e6;
   .paper__body { flex: 1; min-width: 0; }
 }
 .venue-badge {
-  flex: 0 0 64px;
+  flex: 0 0 84px;
   height: 64px;
   border-radius: 14px;
   display: flex;
@@ -201,6 +267,19 @@ $home-line:   #e6e6e6;
   &__year { font-size: .66rem; opacity: .75; margin-top: .15em; }
   &--journal  { border-color: #c9a97c; background: #faf4ea; color: #7a5a2e; }
   &--preprint { border-color: #bdbdbd; background: #f6f6f6; color: #555; border-style: dashed; }
+  /* official venue logo (pubs.yml `logo:`): no box, no year; sized by its own aspect ratio
+     inside an 84x56 area so wide marks fill the width and square/tall ones fill the height */
+  &--logo {
+    height: auto;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0 0;
+    justify-content: flex-start;
+    .venue-badge__logo { display: block; width: auto; height: auto; max-width: 84px; max-height: 56px; }
+    /* journal covers are portrait: let them stand taller */
+    &.venue-badge--journal .venue-badge__logo { max-height: 76px; }
+  }
 }
 .pub-section {
   margin: 1.6em 0 .8em;
@@ -211,4 +290,63 @@ $home-line:   #e6e6e6;
   color: $home-accent;
   border-bottom: 1px dashed $home-line;
   padding-bottom: .4em;
+}
+
+/* ---- research page: three themes ---- */
+.research-intro {
+  &__lede { font-size: 1.02rem; line-height: 1.7; color: #444; max-width: 46em; margin: 0 0 1.2em; }
+}
+.research-toc {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: .6em;
+  li { margin: 0; }
+  &__item {
+    display: inline-flex; align-items: center; gap: .5em;
+    padding: .45em 1em; border-radius: 999px;
+    border: 1.5px solid var(--thread-accent, #{$home-accent});
+    color: var(--thread-accent, #{$home-accent}) !important;
+    font-weight: 600; font-size: .88rem; text-decoration: none;
+    transition: background .15s, color .15s;
+    span { font-family: $monospace; font-size: .74rem; opacity: .8; }
+    &:hover { background: var(--thread-accent); color: #fff !important; }
+    &--leaf     { --thread-accent: #{$kw-leaf}; }
+    &--marigold { --thread-accent: #{$kw-marigold}; }
+    &--lake     { --thread-accent: #{$kw-lake}; }
+  }
+}
+.theme {
+  --thread-accent: #{$home-accent};
+  scroll-margin-top: 1.5em;
+  border-top: 4px solid var(--thread-accent) !important;
+  &--leaf     { --thread-accent: #{$kw-leaf}; }
+  &--marigold { --thread-accent: #{$kw-marigold}; }
+  &--lake     { --thread-accent: #{$kw-lake}; }
+  .eyebrow { color: var(--thread-accent); }
+  .block__title { margin-bottom: .8em; }
+  &__body {
+    display: grid; grid-template-columns: 1fr 200px; gap: 2em; align-items: start;
+    @media (max-width: 760px) { grid-template-columns: 1fr; }
+  }
+  &__text {
+    p { margin: 0 0 .9em; font-size: .95rem; line-height: 1.7; color: #444; }
+    strong { color: $home-ink; }
+  }
+  &__points {
+    list-style: none; margin: 0; padding: 0;
+    li { margin: 0 0 .6em; padding-left: 1.1em; position: relative; font-size: .9rem; line-height: 1.6; color: #555;
+      &::before { content: ""; position: absolute; left: 0; top: .6em; width: .45em; height: .45em; border-radius: 50%; background: var(--thread-accent); }
+      strong { color: $home-ink; } }
+  }
+  &__tags {
+    list-style: none; margin: .2em 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: .4em;
+    li { margin: 0; padding: .22em .7em; border-radius: 999px; font-size: .76rem;
+      border: 1px dashed var(--thread-accent); color: var(--thread-accent); background: #fff; }
+  }
+  &__pubs-title {
+    margin: 1.6em 0 .7em; font-family: $monospace; font-size: .78rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--thread-accent);
+    border-bottom: 1px dashed $home-line; padding-bottom: .4em;
+  }
+  .paper--card { border-left: 3px solid var(--thread-accent); }
 }

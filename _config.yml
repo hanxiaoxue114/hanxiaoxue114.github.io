@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "Sandy X. Han"
 title_separator          : "-"
 name                     : &name "Sandy X. Han"
-description              : &description "Sandy X. Han - Ph.D. Candidate at Stevens Institute of Technology. Research in Foundation Models, LLM Post-Training, Reliable AI Systems, and Graph Learning."
+description              : &description "Sandy X. Han - Scientist at Amazon Web Services. Research in Foundation Models, LLM Post-Training, Reliable AI Systems, and Graph Learning."
 url                      : https://hanxiaoxue114.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "hanxiaoxue114/hanxiaoxue114.github.io"
@@ -24,15 +24,15 @@ author:
   avatar           : "sandy-grad.jpg"
   name             : "Sandy X. Han 韩晓雪"
   pronouns         : # example: "she/her"  
-  bio              : "Ph.D. Candidate in CS | Foundation Models, LLM Post-Training & Agents, Reliable AI, Graph Learning"
-  location         : "Hoboken, New Jersey"
-  employer         : "Stevens Institute of Technology"
+  bio              : "Scientist @ Amazon Web Services | Foundation Models, LLM Post-Training & Agents, Reliable AI, Graph Learning"
+  location         : "New York, NY"
+  employer         : "Amazon Web Services"
   # uri              : # URL
-  # email            : "none@example.org" 
+  email            : "sidneyhahn114@gmail.com"
 
   # Academic websites
   # arxiv            : # URL - Update with the correct link to your profile
-  # googlescholar    : "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
+  googlescholar    : "https://scholar.google.com/citations?hl=en&user=xppEQs4AAAAJ"
   # impactstory      : # URL
   # orcid            : "http://orcid.org/yourorcidurl"
   # semantic         : # URL

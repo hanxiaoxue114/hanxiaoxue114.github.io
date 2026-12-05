@@ -1,80 +1,121 @@
 # Publications shown on /publications/ (and the "Research in focus" cards).
 # badge: short venue name shown in the icon; kind: conference | journal | preprint
+# logo: optional file in images/venues/ — shown instead of the badge text when present
+# theme: optional research theme shown on /research/ — verifiability | interpretability | generalizability
 - section: Preprints
   items:
     - badge: arXiv
+      logo: arxiv.svg
+      year: 2026
+      kind: preprint
+      venue: arXiv preprint
+      title: "Instruct, Not Answer: Using Instruction Privileges in On-Policy Context Distillation"
+      theme: verifiability
+      authors: "Hantao Yu, <strong>Xiaoxue Han</strong>, Udaya Ghai, Ferhat Erata, Joseph Lilien, Aman Goel, Ali Torkamani"
+      links:
+        - { name: arXiv, url: "https://arxiv.org/abs/2609.32201" }
+    - badge: arXiv
+      logo: arxiv.svg
       year: 2026
       kind: preprint
       venue: arXiv preprint
       title: "Exploring Concept Subspace for Self-explainable Text-Attributed Graph Learning"
+      theme: interpretability
       authors: "<strong>Xiaoxue Han</strong>, Libo Zhang, Zining Zhu, Yue Ning"
       links:
         - { name: arXiv, url: "https://arxiv.org/abs/2604.11986" }
-    - badge: arXiv
-      year: 2025
-      kind: preprint
-      venue: arXiv preprint
-      title: "UdonCare: Hierarchy Pruning for Unseen Domain Discovery in Predictive Healthcare"
-      authors: "Pengfei Hu, <strong>Xiaoxue Han</strong>, Fei Wang, Yue Ning"
-      links:
-        - { name: arXiv, url: "https://arxiv.org/abs/2506.06977" }
 - section: Conferences
   items:
+    - badge: EACL
+      logo: eacl.png
+      year: 2027
+      kind: conference
+      venue: "EACL 2027"
+      title: "Beyond Solver Verdicts: Generative Reward Models for Autoformalization"
+      theme: verifiability
+      authors: "Vikash Singh, Debargha Ganguly, Aman Goel, Ali Torkamani, <strong>Xiaoxue Han</strong>, Joseph Lilien, Ferhat Erata, Vipin Chaudhary"
+      links:
+        - { name: OpenReview, url: "https://openreview.net/forum?id=A4ZitBDD9J" }
+        - { name: arXiv, url: "https://arxiv.org/abs/2609.11085" }
+    - badge: EACL
+      logo: eacl.png
+      year: 2027
+      kind: conference
+      venue: "EACL 2027 · Findings"
+      title: "Long-Tail Calibration for Temporal Knowledge Graph Reasoning"
+      theme: verifiability
+      authors: "Libo Zhang, <strong>Xiaoxue Han</strong>, Xu Yuan, Yue Ning"
+      links:
+        - { name: Paper, url: "https://yue-ning.github.io/docs/EACL27-LTPP.pdf" }
+    - badge: CIKM
+      logo: cikm.png
+      year: 2026
+      kind: conference
+      venue: "CIKM 2026 · Oral"
+      title: "Discovering Hierarchy-Grounded Domains with Adaptive Granularity for Clinical Domain Generalization"
+      theme: generalizability
+      authors: "Pengfei Hu, <strong>Xiaoxue Han</strong>, Fei Wang, Yue Ning"
+      links:
+        - { name: Paper, url: "https://yue-ning.github.io/docs/CIKM26-UdonCare.pdf" }
+        - { name: arXiv, url: "https://arxiv.org/abs/2506.06977" }
+    - badge: CIKM
+      logo: cikm.png
+      year: 2026
+      kind: conference
+      venue: "CIKM 2026"
+      title: "DualSpectralCF: Training-Free Sign-Aware Spectral Collaborative Filtering"
+      authors: "Guanqun Yang, Tong Qi, <strong>Xiaoxue Han</strong>"
+      links:
+        - { name: ACM DL, url: "https://doi.org/10.1145/3799682.3840040" }
+        - { name: arXiv, url: "https://arxiv.org/abs/2608.10247" }
     - badge: EMNLP
+      logo: emnlp-mark.png
       year: 2025
       kind: conference
       venue: "EMNLP 2025 · Findings"
       title: "No Black Boxes: Interpretable and Interactable Predictive Healthcare with Knowledge-Enhanced Agentic Causal Discovery"
-      authors: "<strong>Xiaoxue Han</strong>, Pengfei Hu, Jun-En Ding, Chang Lu, Feng Liu, Yue Ning"
+      theme: interpretability
+      authors: "<strong>Xiaoxue Han</strong>, Pengfei Hu, Chang Lu, Jun-En Ding, Feng Liu, Yue Ning"
       links:
         - { name: ACL Anthology, url: "https://aclanthology.org/2025.findings-emnlp.1271/" }
         - { name: arXiv, url: "https://arxiv.org/abs/2505.16288" }
     - badge: AISTATS
+      logo: aistats.jpg
       year: 2025
       kind: conference
       venue: "AISTATS 2025"
       title: "DeCaf: A Causal Decoupling Framework for OOD Generalization on Node Classification"
+      theme: generalizability
       authors: "<strong>Xiaoxue Han</strong>, Huzefa Rangwala, Yue Ning"
       links:
         - { name: OpenReview, url: "https://openreview.net/forum?id=2EhGTwqwX2" }
         - { name: Paper, url: "/files/DeCaf_AISTATS2025.pdf" }
     - badge: NeurIPS
+      logo: neurips-mark.svg
       year: 2024
       kind: conference
       venue: "NeurIPS 2024"
       title: "A Topology-aware Graph Coarsening Framework for Continual Graph Learning"
+      theme: generalizability
       authors: "<strong>Xiaoxue Han</strong>, Zhuo Feng, Yue Ning"
       links:
         - { name: NeurIPS, url: "https://nips.cc/virtual/2024/poster/94876" }
         - { name: Paper, url: "/files/TACO_paper.pdf" }
         - { name: Code, url: "https://github.com/hanxiaoxue114/TACO" }
     - badge: ICDM
-      year: 2025
-      kind: conference
-      venue: "ICDM 2025"
-      title: "AdaTrip: Adaptive Graph on Transformer for Multi-Reservoir Inflow Prediction"
-      authors: "Pengfei Hu, Ming Fan, <strong>Xiaoxue Han</strong>, Chang Lu, Wei Zhang, Hyun Kang, Yue Ning, Dan Lu"
-      links:
-        - { name: arXiv, url: "https://arxiv.org/abs/2511.07649" }
-    - badge: BigData
-      year: 2024
-      kind: conference
-      venue: "IEEE BigData 2024 · Workshop on Big Data and AI for Healthcare"
-      title: "MPLite: Multi-Aspect Pretraining for Mining Clinical Health Records"
-      authors: "Eric Yang, Pengfei Hu, <strong>Xiaoxue Han</strong>, Yue Ning"
-      links:
-        - { name: Paper, url: "/files/MPLite_paper.pdf" }
-    - badge: ICDM
+      logo: ieee-mark.svg
       year: 2022
       kind: conference
-      venue: "ICDM 2022"
+      venue: "ICDM 2022 · Long Paper"
       title: "Text-enhanced Multi-Granularity Temporal Graph Learning for Event Prediction"
+      theme: interpretability
       authors: "<strong>Xiaoxue Han</strong>, Yue Ning"
       links:
         - { name: IEEE, url: "https://ieeexplore.ieee.org/document/10027692" }
         - { name: Paper, url: "/files/MTG_paper.pdf" }
         - { name: Code, url: "https://github.com/hanxiaoxue114/TACO" }
     - badge: IDETC
+      logo: idetc.png
       year: 2020
       kind: conference
       venue: "ASME IDETC 2020"
@@ -82,17 +123,69 @@
       authors: "<strong>Xiaoxue Han</strong>, Hailin Ren, Pinhas Ben-Tzvi"
       links:
         - { name: DOI, url: "https://doi.org/10.1115/DETC2020-22190" }
+- section: Workshops & Symposia
+  items:
+    - badge: ACM
+      logo: acm.svg
+      year: 2026
+      kind: conference
+      venue: "ACM AI Leadership Summit 2026"
+      title: "Domain-Adaptive Reservoir Inflow Forecasting via Invariant-Basis Representation Decomposition"
+      theme: generalizability
+      authors: "Haojun Song, Pengfei Hu, <strong>Xiaoxue Han</strong>, Yue Ning, Dan Lu, Ming Fan"
+      links: []
+    - badge: AAAI
+      logo: aaai.svg
+      year: 2026
+      kind: conference
+      venue: "AAAI 2026 · Workshop on AI for Environmental Science"
+      title: "HydroDCM: Hydrological Domain-Conditioned Modulation for Cross-Reservoir Inflow Prediction"
+      theme: generalizability
+      authors: "Pengfei Hu, Ming Fan, <strong>Xiaoxue Han</strong>, Chang Lu, Yue Ning, Dan Lu"
+      links: []
+    - badge: ICDM
+      logo: ieee-mark.svg
+      year: 2025
+      kind: conference
+      venue: "ICDM 2025 · Workshop on Data Mining in Earth System Science (DMESS)"
+      title: "AdaTrip: Adaptive Graph on Transformer for Multi-Reservoir Inflow Prediction"
+      theme: generalizability
+      authors: "Pengfei Hu, Ming Fan, <strong>Xiaoxue Han</strong>, Chang Lu, Wei Zhang, Hyun Kang, Yue Ning, Dan Lu"
+      links:
+        - { name: arXiv, url: "https://arxiv.org/abs/2511.07649" }
+    - badge: ICDM
+      logo: ieee-mark.svg
+      year: 2025
+      kind: conference
+      venue: "ICDM 2025 · Undergraduate & High School Symposium"
+      title: "Learning for Inflation Forecasting with Dynamic Feature Spaces"
+      theme: generalizability
+      authors: "Zakariyya Scavotto, <strong>Xiaoxue Han</strong>, Yue Ning"
+      links: []
+    - badge: BigData
+      logo: bigdata.png
+      year: 2024
+      kind: conference
+      venue: "IEEE BigData 2024 · Workshop on Big Data and AI for Healthcare"
+      title: "MPLite: Multi-Aspect Pretraining for Mining Clinical Health Records"
+      theme: generalizability
+      authors: "Eric Yang, Pengfei Hu, <strong>Xiaoxue Han</strong>, Yue Ning"
+      links:
+        - { name: Paper, url: "/files/MPLite_paper.pdf" }
 - section: Journals
   items:
     - badge: EMS
+      logo: ems.jpg
       year: 2026
       kind: journal
-      venue: "Environmental Modelling & Software, 2026"
+      venue: "Environmental Modelling & Software, Vol. 199, 2026"
       title: "AGFormer: Adaptive Spatiotemporal Graph Informed Transformer for Multi-Reservoir Inflow Forecasting"
+      theme: generalizability
       authors: "Ming Fan, Pengfei Hu, <strong>Xiaoxue Han</strong>, Wei Zhang, Hyun Kang, Yue Ning, Dan Lu"
       links:
         - { name: ScienceDirect, url: "https://www.sciencedirect.com/science/article/abs/pii/S136481522600085X" }
     - badge: AWR
+      logo: awr.jpg
       year: 2025
       kind: journal
       venue: "Advances in Water Resources, 2025"
@@ -102,6 +195,7 @@
         - { name: ScienceDirect, url: "https://www.sciencedirect.com/science/article/abs/pii/S0309170824002689" }
         - { name: arXiv, url: "https://arxiv.org/abs/2311.06418" }
     - badge: JMD
+      logo: asme.svg
       year: 2023
       kind: journal
       venue: "Journal of Medical Devices, 2023"

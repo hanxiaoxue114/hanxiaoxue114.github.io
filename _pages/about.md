@@ -12,9 +12,9 @@ redirect_from:
   <div class="hero__text">
     <p class="eyebrow">Hi, I'm</p>
     <h1 class="hero__name">Sandy X. Han <span class="hero__cn">韩晓雪</span></h1>
-    <p class="hero__tagline">PhD at Stevens Institute of Technology, advised by Prof. <a href="https://yue-ning.github.io/">Yue Ning</a>. I build robust and trustworthy machine learning models that adapt to diverse real-world scenarios.</p>
+    <p class="hero__tagline">Scientist @ Amazon Web Services<br>I build <strong>trustworthy</strong> AI with <a class="kw kw--leaf" href="/research/#verifiability">verifiability</a>, <a class="kw kw--marigold" href="/research/#interpretability">interpretability</a> and <a class="kw kw--lake" href="/research/#generalizability">generalizability</a>.</p>
     <div class="hero__actions">
-      <a class="btn-pill btn-pill--solid" href="#research">Explore research ↗</a>
+      <a class="btn-pill btn-pill--solid" href="/research/">Explore research ↗</a>
       <a class="btn-pill" href="/publications/">All publications →</a>
     </div>
     <ul class="tags">
@@ -24,7 +24,8 @@ redirect_from:
       <li>Graph Learning</li>
     </ul>
     <ul class="hero__links">
-      <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Hoboken, New Jersey</li>
+      <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> New York, NY</li>
+      <li><a href="https://scholar.google.com/citations?hl=en&user=xppEQs4AAAAJ"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a></li>
       <li><a href="https://github.com/hanxiaoxue114"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
     </ul>
   </div>
@@ -32,28 +33,52 @@ redirect_from:
     <div class="framed-portrait">
       <img src="/images/sandy-grad.jpg" alt="Sandy X. Han">
     </div>
+    <details class="findme">
+      <summary aria-label="How to find me">
+        <!-- label curved along the right side of the portrait frame, same thin ink as the vines -->
+        <svg class="findme__curve" viewBox="0 0 360 370" width="360" height="370" overflow="visible" aria-hidden="true">
+          <defs>
+            <path id="findme-arc" d="M241.0,35.9 A150,182 0 0 1 241.0,334.1"/>
+          </defs>
+          <path class="findme__hit" d="M241.0,35.9 A150,182 0 0 1 241.0,334.1"/>
+          <text class="findme__label"><textPath href="#findme-arc" startOffset="22%">How to find me</textPath></text>
+          <path class="findme__arrow" d="M288.6,267.6 Q285.5,278.5 279.4,286.8 Q273.5,296.5 268.2,304.4 Q262.5,313.2 255.4,320.3 M264.0,317.6 L255.4,320.3 L257.3,311.5"/>
+        </svg>
+      </summary>
+      <ul class="findme__list">
+        <li><a href="mailto:{{ site.author.email }}" title="Email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+        <li><a href="{{ site.author.googlescholar }}" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a></li>
+        <li><a href="https://github.com/{{ site.author.github }}" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+      </ul>
+    </details>
   </div>
 </section>
 
 <section class="block" id="research">
   <p class="eyebrow">What I work on</p>
-  <h2 class="block__title">Making machine learning reliable in the real world.</h2>
+  <h2 class="block__title">What makes an AI system trustworthy?</h2>
   <div class="threads">
-    <div class="thread">
+    <a class="thread thread--leaf" href="/research/#verifiability">
       <span class="thread__num">01</span>
-      <h3>LLM Reasoning &amp; Verification</h3>
-      <p>Neurosymbolic approaches that check and guide LLM reasoning, so its answers can be verified rather than just trusted.</p>
-    </div>
-    <div class="thread">
+      <h3>Verifiability</h3>
+      <p class="thread__q">Can we check what the model says, instead of just trusting it?</p>
+      <p>Neurosymbolic verification of LLM reasoning: autoformalization with generative reward models, instruction-privileged post-training, and calibrated reasoning.</p>
+      <span class="thread__more">Read more →</span>
+    </a>
+    <a class="thread thread--marigold" href="/research/#interpretability">
       <span class="thread__num">02</span>
-      <h3>Robust &amp; Continual Graph Learning</h3>
-      <p>Out-of-distribution generalization under distribution shifts, and continual learning on evolving graph-structured data.</p>
-    </div>
-    <div class="thread">
+      <h3>Interpretability</h3>
+      <p class="thread__q">Why did the model predict this, and can a person push back?</p>
+      <p>Self-explaining models built on causal discovery and concept subspaces, so predictions in healthcare and event forecasting come with evidence.</p>
+      <span class="thread__more">Read more →</span>
+    </a>
+    <a class="thread thread--lake" href="/research/#generalizability">
       <span class="thread__num">03</span>
-      <h3>AI for Healthcare &amp; Science</h3>
-      <p>Interpretable predictive healthcare with agentic causal discovery, clinical records mining, and scientific forecasting.</p>
-    </div>
+      <h3>Generalizability</h3>
+      <p class="thread__q">Does it still work when the data, the domain, or the task shifts?</p>
+      <p>Out-of-distribution and continual learning on graphs, domain generalization in clinical data, and cross-domain scientific forecasting.</p>
+      <span class="thread__more">Read more →</span>
+    </a>
   </div>
 </section>
 
@@ -98,6 +123,10 @@ redirect_from:
     <h2 class="block__title">Experience</h2>
     <div class="exp">
       <img src="/images/aws-logo.svg" alt="AWS">
+      <div><strong>Amazon Web Services</strong> · Scientist, June 2026 – present<br><em>Automated Reasoning &amp; Code Verification, Neurosymbolic AI</em></div>
+    </div>
+    <div class="exp">
+      <img src="/images/aws-logo.svg" alt="AWS">
       <div><strong>Amazon Web Services</strong> · Applied Scientist Intern, Fall 2025<br><em>Neurosymbolic Verification for Reliable LLM Reasoning</em></div>
     </div>
     <div class="exp">
@@ -109,9 +138,9 @@ redirect_from:
     <p class="eyebrow">Background</p>
     <h2 class="block__title">Education</h2>
     <ul class="edu">
-      <li><strong>Stevens Institute of Technology</strong><br>Ph.D. in Computer Science, 2021 – 2026</li>
-      <li><strong>Virginia Tech</strong><br>M.S. in Mechanical Engineering (Robotics), 2018 – 2020</li>
-      <li><strong>University of Arizona</strong><br>B.S. in Mechanical Engineering, Minor in Mathematics, 2014 – 2018</li>
+      <li><strong>Stevens Institute of Technology</strong><br>Ph.D. in Computer Science<br><span class="edu__years">2021 – 2026</span></li>
+      <li><strong>Virginia Tech</strong><br>M.S. in Mechanical Engineering (Robotics)<br><span class="edu__years">2018 – 2020</span></li>
+      <li><strong>University of Arizona</strong><br>B.S. in Mechanical Engineering<br>Minor in Mathematics<br><span class="edu__years">2014 – 2018</span></li>
     </ul>
   </div>
 </section>

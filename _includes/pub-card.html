@@ -1,8 +1,12 @@
 {% assign p = include.pub %}
 <article class="paper paper--card">
-  <div class="venue-badge venue-badge--{{ p.kind }}" aria-hidden="true">
+  <div class="venue-badge venue-badge--{{ p.kind }}{% if p.logo %} venue-badge--logo{% endif %}" aria-hidden="true">
+    {% if p.logo %}
+    <img class="venue-badge__logo" src="{{ '/images/venues/' | append: p.logo | relative_url }}" alt="{{ p.badge }}" loading="lazy">
+    {% else %}
     <span class="venue-badge__name">{{ p.badge }}</span>
     <span class="venue-badge__year">{{ p.year }}</span>
+    {% endif %}
   </div>
   <div class="paper__body">
     <p class="paper__venue">{{ p.venue }}</p>
