@@ -38,6 +38,16 @@ author_profile: false
       var b = document.createElement('button'); b.type = 'button'; b.className = 'plant-btn'; b.dataset.plant = key;
       b.innerHTML = (it.svg || it.variants[0]) + '<span>' + it.name + '</span>';
       b.addEventListener('click', function () {
+        if (it.feed) {
+          var f = Garden.fertilize(key);
+          if (!f) { note.textContent = 'nothing down there to fertilize yet. plant something first?'; return; }
+          var who = f.target.toLowerCase();
+          note.textContent = it.feed < 0 ? 'ew. a ' + who + ' got the toxic stuff and shrank' + (f.level < -1 ? ' some more' : '')
+                           : it.feed > 1 ? 'oooh. a ' + who + ' got the golden poop and shot up'
+                           : 'plop. a ' + who + ' got fertilized and grew' + (f.level > 1 ? ' again' : '');
+          f.saved.then(function (ok) { if (!ok) note.textContent = 'hmm, the poop did not stick. try again?'; });
+          return;
+        }
         var p = Garden.plant(key);
         note.textContent = 'a ' + it.name.toLowerCase() + ' just sprouted somewhere down there';
         p.saved.then(function (ok) { if (!ok) note.textContent = 'hmm, that ' + it.name.toLowerCase() + ' did not take root. try again?'; });

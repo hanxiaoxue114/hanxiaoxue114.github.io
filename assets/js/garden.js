@@ -184,7 +184,12 @@
                   '<path d="M13,27 l-2,-8 l8,3 M35,27 l2,-8 l-8,3" fill="#fbe3e8"/><ellipse cx="24" cy="36" rx="15" ry="12" fill="#fbe3e8"/>' +
                   '<g class="a-eyes"><path d="M18,32 l.1,.1 M30,32 l.1,.1" stroke="#222" stroke-width="2"/></g>' +
                   '<ellipse cx="24" cy="39" rx="5.5" ry="3.8" fill="#f6b8c6"/><path d="M22,39 l.1,.1 M26,39 l.1,.1" stroke="#b7566b" stroke-width="1.8"/>' +
-                  '<path d="M17,47 v3 M22,48 v2 M26,48 v2 M31,47 v3" stroke-width="2"/>') }
+                  '<path d="M17,47 v3 M22,48 v2 M26,48 v2 M31,47 v3" stroke-width="2"/>') },
+    // fertilizer: not planted on its own; each lands on a random thing already in the field.
+    // feed = how many growth steps it gives (negative shrinks); colour tells them apart
+    poop:       { name: 'Poop',        feed: 1,  svg: svg('#8a6a4a', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#c9a98a"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/>') },
+    goldpoop:   { name: 'Golden Poop', feed: 3,  svg: svg('#d9ac3c', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#f3cf62"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/><g class="a-twinkle"><path d="M40,16 l1,2.5 l2.5,1 l-2.5,1 l-1,2.5 l-1,-2.5 l-2.5,-1 l2.5,-1 Z" fill="#fbefcb"/></g>') },
+    greenpoop:  { name: 'Toxic Poop',  feed: -1, svg: svg('#5f8f5a', '<path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="#a9c98a"/><g class="a-eyes"><path d="M19,40 l.1,.1 M27,40 l.1,.1" stroke="#222" stroke-width="2"/></g><path d="M20.5,44 q2.5,2 5,0" stroke="#222" stroke-width="1.1"/><g class="a-float"><path d="M14,22 q-2,-3 0,-6 M36,20 q-2,-3 0,-6" stroke="#8fb886" stroke-width="1.3"/></g>') }
   };
 
   // ---- where things may sit: on the background's furrow lines ----
@@ -246,7 +251,11 @@
   // page height measured with the layer collapsed, so plots never stretch the page themselves
   function pageHeight() { var l = ensureLayer(); l.style.height = '0px'; var h = Math.max(document.documentElement.scrollHeight, window.innerHeight); l.style.height = h + 'px'; return h; }
   function fitLayer() { pageHeight(); }
-  function el(p, fresh) {
+  var PILE = { poop: ['#8a6a4a', '#c9a98a'], goldpoop: ['#d9ac3c', '#f3cf62'], greenpoop: ['#5f8f5a', '#a9c98a'] };
+  function pile(kind) { var c = PILE[kind] || PILE.poop; return '<svg class="plot__poop" viewBox="0 0 48 52" aria-hidden="true"><path d="M9,48 q-3,-9 8,-9 q-4,-7 5,-8 q-2,-6 3,-7 q1,-4 -1,-7 q5,1 5,6 q5,0 4,6 q8,0 6,8 q9,0 6,11 Z" fill="' + c[1] + '" stroke="' + c[0] + '" stroke-width="2.4" stroke-linejoin="round"/></svg>'; }
+  function isFeed(p) { return !!(ITEMS[p.item] && ITEMS[p.item].feed); }
+  function spotKey(p) { return Math.round(p.x) + ',' + Math.round(p.y); }
+  function el(p, fresh, grow) {
     var it = ITEMS[p.item] || ITEMS.sprout;
     var art = it.variants ? it.variants[(p.v || 0) % it.variants.length] : it.svg;
     var d = document.createElement('div');
@@ -261,11 +270,18 @@
       if (seed > 0.5) d.classList.add('plot--flip');
     }
     d.innerHTML = art;
+    if (grow) {  // grow = { level, last }: net growth steps and the last fertilizer dropped here
+      var lv = Math.max(-2, Math.min(6, grow.level));
+      d.classList.add('plot--fed'); d.style.setProperty('--grow', (1 + lv * 0.3).toFixed(2)); d.innerHTML += pile(grow.last);
+      d.title += lv < 0 ? ' (poisoned)' : ' (fertilized)';
+    }
     return d;
   }
+  // poop rows are not things of their own: each one sits on the spot of an existing plot and grows it a step
+  function feeds() { var m = {}; load().forEach(function (p) { if (isFeed(p)) { var k = spotKey(p); m[k] = { level: ((m[k] && m[k].level) || 0) + ITEMS[p.item].feed, last: p.item }; } }); return m; }
   function render() {
-    var l = ensureLayer(); l.innerHTML = '';
-    load().forEach(function (p) { l.appendChild(el(p, false)); });
+    var l = ensureLayer(); l.innerHTML = ''; var f = feeds();
+    load().forEach(function (p) { if (!isFeed(p)) l.appendChild(el(p, false, f[spotKey(p)] || null)); });
     fitLayer();
   }
   function plant(item) {
@@ -278,10 +294,25 @@
     p.saved = persist(p).then(function () { return true; }, function () { return false; });
     return p;
   }
+  // drop fertilizer on a random thing in the field: it grows or shrinks (persisted as a row at the same spot)
+  function fertilize(kind) {
+    kind = kind && ITEMS[kind] && ITEMS[kind].feed ? kind : 'poop';
+    var targets = load().filter(function (p) { return !isFeed(p) && ITEMS[p.item]; });
+    if (!targets.length) return null;
+    var target = targets[Math.floor(Math.random() * targets.length)];
+    var p = { item: kind, x: target.x, y: target.y, t: Date.now() };
+    p.saved = persist(p).then(function () { return true; }, function () { return false; });
+    render();
+    var at = place(target), node = null;
+    Array.prototype.forEach.call(ensureLayer().children, function (n) { if (!node && n.classList.contains('plot--fed') && n.style.left === at.x + 'px' && n.style.top === at.y + 'px') node = n; });
+    if (node) { node.classList.add('plot--fresh'); node.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    p.target = ITEMS[target.item].name; p.level = (feeds()[spotKey(target)] || { level: 0 }).level;
+    return p;
+  }
   function clear() { if (B) return; cache = []; saveLocal([]); render(); }
   function refresh() { return B ? fetchShared().then(render, function () { cache = []; render(); }) : Promise.resolve(render()); }
 
-  window.Garden = { items: ITEMS, plant: plant, clear: clear, refresh: refresh, shared: !!B, count: function () { return load().length; }, render: render };
+  window.Garden = { items: ITEMS, plant: plant, fertilize: fertilize, clear: clear, refresh: refresh, shared: !!B, count: function () { return load().length; }, render: render };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { refresh(); }); else refresh();
   window.addEventListener('load', fitLayer);
   window.addEventListener('resize', function () { fitLayer(); render(); });

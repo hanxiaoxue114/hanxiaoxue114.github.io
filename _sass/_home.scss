@@ -397,7 +397,10 @@ a.kw:hover { border-bottom-color: currentColor; }
 .plot {
   /* 30x32 box whose bottom edge sits on the furrow line; same scale as the drawn sprouts */
   position: absolute; width: 30px; height: 32.5px; margin: -31px 0 0 -15px;
+  transform: scale(var(--grow, 1)); transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.3,1.6,.5,1);
   svg { display: block; width: 30px; height: 32.5px; overflow: visible; }
+  /* fertilized: the little pile that did it sits at its foot */
+  svg.plot__poop { position: absolute; width: 12px; height: 13px; left: 21px; bottom: -2px; }
   &--flip svg { transform: scaleX(-1); }
   &--fresh { animation: plot-pop .6s cubic-bezier(.3,1.6,.5,1) both; transform-origin: 50% 100%; }
   /* living things fidget in place: every animated part keeps its own pivot */
@@ -432,7 +435,7 @@ a.kw:hover { border-bottom-color: currentColor; }
 @keyframes a-twinkle { from { transform: scale(.94) rotate(-4deg); opacity: .85; } to { transform: scale(1.06) rotate(4deg); opacity: 1; } }
 @keyframes a-spin    { to { transform: rotate(360deg); } }
 @keyframes a-bob     { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-1px); } }
-@keyframes plot-pop  { from { transform: scale(0); } to { transform: none; } }
+@keyframes plot-pop  { from { transform: scale(0); } to { transform: scale(var(--grow, 1)); } }
 @keyframes a-tail    { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
 @keyframes a-wag     { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
 @keyframes a-ear     { 0%, 78%, 100% { transform: none; } 86% { transform: rotate(-16deg); } 93% { transform: rotate(6deg); } }
